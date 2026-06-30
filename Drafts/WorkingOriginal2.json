@@ -1,0 +1,262 @@
+{
+  "DesignationDetailInformation": {
+    "ucinn_ascendv2__Designation_Detail__c": {
+      "ucinn_ascendv2__Amount__c": "amountChange",
+      "custom__Stock_Percentage__c": "designationDetailStockPercentChange",
+      "ucinn_ascendv2__Designation__c": "designationChange",
+      "ucinn_ascendv2__Face_Value__c": "designationDetailFaceValueChange",
+      "ucinn_ascendv2__Non_Gift_Amount__c": "designationDetailNonGiftAmountChange",
+      "ucinn_ascendv2__Membership_Level__c": {
+        "eventName": "membershipLevelChange",
+        "fireOnPrepopulation": true,
+        "validationMap": {
+          "moreThanOneExistingMembership": {
+            "type": "notice"
+          },
+          "deceasedRecipient": {
+            "type": "notice"
+          }
+        },
+        "extraData": [
+          "transactionRecords.DonorInformation.Id"
+        ]
+      },
+      "ucinn_ascendv2__Discount_Percentage__c": "discountPercentageChange",
+      "ucinn_ascendv2__Payment_Frequency__c": "paymentFrequencyChange",
+      "ucinn_ascendv2__Number_of_Payments__c": "numberOfPaymentsChange",
+      "ucinn_ascendv2__Recipient__c": {
+        "eventName": "recipientChange",
+        "validationMap": {
+          "moreThanOneExistingMembership": {
+            "type": "notice"
+          },
+          "deceasedRecipient": {
+            "type": "notice"
+          }
+        },
+        "extraData": [
+          "transactionRecords.DonorInformation.Id",
+          "transactionRecords.DesignationDetailInformation"
+        ]
+      },
+      "ucinn_ascendv2__Account_Recipient__c": {
+        "eventName": "accountRecipientChange",
+        "validationMap": {
+          "moreThanOneExistingMembership": {
+            "type": "notice"
+          }
+        },
+        "extraData": [
+          "transactionRecords.DonorInformation.Id",
+          "transactionRecords.DesignationDetailInformation"
+        ]
+      }
+    }
+  },
+  "TransactionInformation": {
+    "ucinn_ascendv2__Payment__c": {
+      "ucinn_ascendv2__Payment_Amount__c": {
+        "eventName": "paymentAmountChange",
+        "validationMap": {
+          "autoCalculationEnabled": {
+            "type": "modal"
+          }
+        },
+        "extraData": [
+          "transactionType",
+          "warningResponseMap"
+        ],
+        "fireOnPrepopulation": true
+      },
+      "ucinn_ascendv2__Non_Gift_Amount__c": "nonGiftAmountChange",
+      "ucinn_ascendv2__Face_Value__c": "faceValueAmountChange",
+      "ucinn_ascendv2__Tender_Type_for_Gifts__c": "tenderTypeForGiftChange",
+      "ucinn_ascendv2__Tender_Type_for_Pledges__c": "tenderTypeForPledgeChange",
+      "UR_Deposit_Date__c": "depositDateChange",
+      "UR_Financial_Date__c": "financialDateChange",
+      "UR_Source__c": "sourceChange",
+      "UR_Hold_Receipt_For_Review__c":"holdReceiptChange",
+      "UR_Annual_Receipt_Only__c":"annualReceiptChange",
+      "UR_Giving_Form__c":"givingFormChange",
+      "UR_Annual_Fund__c":"annualFundChange",
+      "UR_Annual_Giving_Exception__c":"annualGivingExceptionChange",
+      "UR_Approved_by_Leadership__c":"approvedByLeadershipChange",
+      "UR_Life_Income_Beneficiary_Text__c":"libTextChange",
+      "UR_Life_Income_Beneficiary__c":"libChange",
+      "UR_Life_Income_Beneficiary_2_Text__c":"libTextChangeB",
+      "UR_Life_Income_Beneficiary_2__c":"libChangeB",
+      "UR_Life_Income_Beneficiary_Comments__c":"libCommentsChange",
+      "UR_NPV__c":"npvChange",
+      "UR_Gift_In_Kind_Type__c":"gikTypeChange",
+      "UR_Gift_In_Kind_Description__c":"gikDescChange",
+      "UR_Liquidated_to_Cash__c":"liquidatedToCashChange",
+      "UR_Insurance_Vendor__c":"insuranceVendorChange",
+      "UR_Policy_Date__c":"policyDateChange",
+      "UR_Policy_Type__c":"policyTypeChange"
+    },
+    "Opportunity": {
+      "Amount": {
+        "eventName": "opportunityAmountChange",
+        "validationMap": {
+          "autoCalculationEnabled": {
+            "type": "modal"
+          }
+        },
+        "extraData": [
+          "transactionType",
+          "warningResponseMap"
+        ],
+        "fireOnPrepopulation": true
+      }
+    }
+  },
+  "DesignationPaymentInformation": {
+    "ucinn_ascendv2__Payment__c": {
+      "ucinn_ascendv2__Payment_Amount__c": "paymentInformationAmountChange",
+      "ucinn_ascendv2__Non_Gift_Amount__c": "paymentInformationNonGiftAmountChange",
+      "ucinn_ascendv2__Designation__c": "designationPaymentDesignationChange",
+      "custom__Stock_Percentage__c": "designationPaymentStockPercentChange"
+    }
+  },
+  "AssetPOSInformation": {
+    "Asset": {
+      "ucinn_ascendv2__Point_of_Sale_Product__c": "productChange",
+      "ucinn_ascendv2__Net_Price__c": "assetNetPriceChange",
+      "ucinn_ascendv2__Discount__c": "assetDiscountChange",
+      "ucinn_ascendv2__Discount_Percentage__c": "assetDiscountPercentageChange",
+      "Quantity": "assetQuantityChange",
+      "ucinn_ascendv2__Size__c": "criteriaChange",
+      "ucinn_ascendv2__Color__c": "criteriaChange",
+      "ucinn_ascendv2__Material__c": "criteriaChange"
+    }
+  },
+  "AssetPOSPaymentInformation": {
+    "Asset": {
+      "ucinn_ascendv2__Point_of_Sale_Product__c": "productChange",
+      "ucinn_ascendv2__Net_Price__c": "assetNetPriceChange",
+      "ucinn_ascendv2__Discount__c": "assetDiscountChange",
+      "ucinn_ascendv2__Discount_Percentage__c": "assetDiscountPercentageChange",
+      "Quantity": "assetQuantityChange",
+      "ucinn_ascendv2__Size__c": "criteriaChange",
+      "ucinn_ascendv2__Color__c": "criteriaChange",
+      "ucinn_ascendv2__Material__c": "criteriaChange"
+    }
+  },
+  "AssetInformation": {
+    "Asset": {
+      "Product2Id": "nonGiftProductChange",
+      "Price": "nonGiftPriceChange",
+      "Quantity": "nonGiftQuantityChange",
+      "ucinn_ascendv2__Total__c": "nonGiftTotalChange"
+    }
+  },
+  "AssetPaymentInformation": {
+    "Asset": {
+      "Product2Id": "nonGiftProductChange",
+      "Price": "nonGiftPriceChange",
+      "Quantity": "nonGiftQuantityChange",
+      "ucinn_ascendv2__Total__c": "nonGiftTotalChange"
+    }
+  },
+  "DesignationDetailPOSInformation": {
+    "ucinn_ascendv2__Designation_Detail__c": {
+      "ucinn_ascendv2__Designation__c": "designationChange",
+      "ucinn_ascendv2__Payment_Frequency__c": "paymentFrequencyChange",
+      "ucinn_ascendv2__Number_of_Payments__c": "numberOfPaymentsChange",
+      "ucinn_ascendv2__Amount__c": "designationDetailPOSAmountChange"
+    }
+  },
+  "StockInformation": {
+    "ucinn_ascendv2__Stock__c": {
+      "ucinn_ascendv2__Received_Date__c": "stockReceiveDateChange",
+      "ucinn_ascendv2__Ticker_Symbol__c": "stockTickerChange",
+      "ucinn_ascendv2__Payment_Amount__c": "stockPaymentAmountChange",
+      "ucinn_ascendv2__Number_of_Shares__c": "numberOfSharesChange",
+      "custom__Stock_Percentage__c": "stockPercentageChange",
+      "ucinn_ascendv2__High_Value_on_Date__c": "highValueChange",
+      "ucinn_ascendv2__Low_Value_on_Date__c": "lowValueChange",
+      "ucinn_ascendv2__Average_Value_on_Date__c": "averageValueChange"
+    }
+  },
+  "TributeInformation": {
+    "ucinn_ascendv2__Tribute__c": {
+      "ucinn_ascendv2__Contact__c": "tributeContactLookupChange",
+      "ucinn_ascendv2__Contact_Text__c": "tributeContactTextChange",
+      "ucinn_ascendv2__Account_Text__c": "tributeAccountTextChange",
+      "ucinn_ascendv2__Notify_Contact__c": "tributeNotifyContactLookupChange"
+    }
+  },
+  "TributePaymentInformation": {
+    "ucinn_ascendv2__Tribute__c": {
+      "ucinn_ascendv2__Contact__c": "tributePaymentContactLookupChange",
+      "ucinn_ascendv2__Contact_Text__c": "tributePaymentContactTextChange",
+      "ucinn_ascendv2__Account_Text__c": "tributePaymentAccountTextChange",
+      "ucinn_ascendv2__Notify_Contact__c": "tributePaymentNotifyContactLookupChange"
+    }
+  },
+  "InstallmentInformation": {
+    "ucinn_ascendv2__Installment__c": {
+      "ucinn_ascendv2__Expected_Date__c": {
+        "eventName": "installmentExpectedDateChange",
+        "validationMap": {
+          "updateFutureExpectedDate": {
+            "type": "modal"
+          }
+        },
+        "extraData": [
+          "transactionType",
+          "warningResponseMap",
+          "transactionRecords.InstallmentInformation"
+        ]
+      }
+    }
+  },
+  "InstallmentPaymentInformation": {
+    "ucinn_ascendv2__Installment__c": {
+      "custom_Amount_to_Pay__c": {
+        "eventName": "installment Amount ToPayChange",
+        "validationMap": {
+          "installmentOverpayment": {
+            "type": "modal"
+          }
+        },
+        "extraData": [
+          "warningResponseMap",
+          "transactionRecords.Installment PaymentInformation"
+        ]
+      }
+    }
+  },
+  "DonorInformation": {
+    "Contact": {
+      "Id": {
+        "eventName": "donorChange",
+        "validationMap": {
+          "isAnonymous": {
+            "type": "modal"
+          }
+        },
+        "extraData": [
+          "parentRecord.TransactionInformation.Opportunity",
+          "transactionRecords.DonorInformation",
+          "transactionRecords.PayerInformation"
+        ]
+      }
+    },
+    "Account": {
+      "Id": {
+        "eventName": "donorChange",
+        "validationMap": {
+          "isAnonymous": {
+            "type": "modal"
+          }
+        },
+        "extraData": [
+          "parentRecord.TransactionInformation.Opportunity",
+          "transactionRecords.DonorInformation",
+          "transactionRecords.PayerInformation"
+        ]
+      }
+    }
+  }
+}

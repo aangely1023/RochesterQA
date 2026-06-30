@@ -1,0 +1,958 @@
+[
+  [
+    {
+      "fieldName": "ucinn_ascendv2__Contact__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "criteria": [
+        {
+          "transactionRecords.TransactionInformation.Opportunity.ucinn_ascendv2__Contact__c": "$notEqual(null)",
+          "isView": true
+        }
+      ],
+      "customFieldParams": {
+        "type": "lookup",
+        "customMetadata": "Gift_Processing_Contact_Lookup",
+        "label": "Donor",
+        "sobjectName": "Opportunity"
+      }
+    },
+    {
+      "fieldName": "AccountId",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "criteria": [
+        {
+          "transactionRecords.TransactionInformation.Opportunity.AccountId": "$notEqual(null)",
+          "isView": true
+        }
+      ],
+      "customFieldParams": {
+        "type": "lookup",
+        "customMetadata": "Gift_Processing_Account_Lookup",
+        "label": "Donor",
+        "sobjectName": "Opportunity"
+      }
+    }
+  ],
+  [
+    {
+      "fieldName": "Type",
+      "objectApiName": "Opportunity",
+      "important": true,
+      "changeLayout": true,
+      "required": true,
+      "customFieldParams": {
+        "type": "picklist"
+      }
+    },
+    {
+      "fieldName": "ucinn_ascendv2__Routing_Number__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false,
+      "criteria": [
+        {
+          "tenderTypeCategory": "Wire",
+          "enableForExternalPaymentGateway": true
+        }
+      ]
+    },
+    {
+      "fieldName": "ucinn_ascendv2__Encrypted_Payment_Information__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false,
+      "criteria": [
+        {
+          "tenderTypeCategory": "Credit Card",
+          "enableForExternalPaymentGateway": true
+        }
+      ]
+    },
+    {
+      "fieldName": "ucinn_ascendv2__Cardholder_Encrypted__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false,
+      "required": true,
+      "customFieldParams": {
+        "type": "lookup",
+        "customMetadata": "Gift_Processing_Contact_Lookup",
+        "additionalFieldsToQuery": [
+          "FirstName",
+          "LastName"
+        ],
+        "transactionRecordPath": "constituentCardHolder",
+        "label": "Card Holder"
+      },
+      "criteria": [
+        {
+          "tenderTypeCategory": "Credit Card",
+          "enableForExternalPaymentGateway": true,
+          "transactionRecords.isContactDonor": false
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "fieldName": "UR_Gift_Pledge_Subtype__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "customFieldParams": {
+        "type": "picklist", 
+        "customPicklistExclusions":[
+          "Deferred Gift", 
+          "Deferred Pay",
+          "Flex Pay",
+          "Fund 1 - Meridian",
+          "Fund 2 - Prince Street",
+          "Fund 3 - Quadrangle",
+          "Immediate Pay",
+          "QCD Funded Charitable Gift Annuity (CGA)",
+          "QCD Funded Unitrust (CRUT)"
+        ]
+      },
+      "criteria": [
+        {
+          "transactionRecords.TransactionInformation.Opportunity.Type": "PGCAT (Charitable Annuity Trust)"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "fieldName": "UR_Gift_Pledge_Subtype__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "customFieldParams": {
+        "type": "picklist", 
+        "customPicklistExclusions":[
+          "Annuity Trust (CRAT)",
+          "Deferred Gift", 
+          "Fund 1 - Meridian",
+          "Fund 2 - Prince Street",
+          "Fund 3 - Quadrangle",
+          "QCD Funded Unitrust (CRUT)",
+          "QCD Funded Annuity Trust (CRAT)"
+        ]
+      },
+      "criteria": [
+        {
+          "transactionRecords.TransactionInformation.Opportunity.Type": "PGCGA (Charitable Gift Annuity)"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "fieldName": "UR_Gift_Pledge_Subtype__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "customFieldParams": {
+        "type": "picklist", 
+        "customPicklistExclusions":[
+          "Annuity Trust (CRAT)",
+          "Deferred Gift", 
+          "Deferred Pay",
+          "Flex Pay",
+          "Fund 1 - Meridian",
+          "Fund 2 - Prince Street",
+          "Fund 3 - Quadrangle",
+          "Immediate Pay",
+          "QCD Funded Charitable Gift Annuity (CGA)",
+          "QCD Funded Annuity Trust (CRAT)"
+        ]
+      },
+      "criteria": [
+        {
+          "transactionRecords.TransactionInformation.Opportunity.Type": "PGCRT (Charitable Remainder Trust)"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "fieldName": "UR_Gift_Pledge_Subtype__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "customFieldParams": {
+        "type": "picklist", 
+        "customPicklistExclusions":[
+          "Annuity Trust (CRAT)",
+          "Deferred Gift", 
+          "Deferred Pay",
+          "Flex Pay",
+          "Immediate Pay",
+          "QCD Funded Charitable Gift Annuity (CGA)",
+          "QCD Funded Annuity Trust (CRAT)",
+          "QCD Funded Unitrust (CRUT)"
+        ]
+      },
+      "criteria": [
+        {
+          "transactionRecords.TransactionInformation.Opportunity.Type": "PGPIF (Pooled Income Fund)"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "fieldName": "UR_Gift_Pledge_Subtype__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "customFieldParams": {
+        "type": "picklist", 
+        "customPicklistExclusions":[
+          "Annuity Trust (CRAT)",
+          "Deferred Pay",
+          "Flex Pay",
+          "Fund 1 - Meridian",
+          "Fund 2 - Prince Street",
+          "Fund 3 - Quadrangle",
+          "Immediate Pay",
+          "QCD Funded Charitable Gift Annuity (CGA)",
+          "QCD Funded Annuity Trust (CRAT)",
+          "QCD Funded Unitrust (CRUT)"
+        ]
+      },
+      "criteria": [
+        {
+          "transactionRecords.TransactionInformation.Opportunity.Type": "Pre_FIST"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "fieldName": "ucinn_ascendv2__Tender_Type_for_Gifts__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": true,
+      "changeLayout": true,
+      "required": true,
+      "customFieldParams": {
+        "type": "picklist", 
+        "customPicklistExclusions":[
+          "IRA Rollover", 
+          "Investment Fund"
+        ]
+      }
+    },
+    {
+      "fieldName": "ucinn_ascendv2__Account_Number__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false,
+      "criteria": [
+        {
+          "tenderTypeCategory": "Wire",
+          "enableForExternalPaymentGateway": true
+        }
+      ]
+    },
+    {
+      "fieldName": "ucinn_ascendv2__Subscription_ID__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false,
+      "criteria": [
+        {
+          "tenderTypeCategory": "Credit Card",
+          "enableForExternalPaymentGateway": true
+        }
+      ]
+    },
+    {
+      "fieldName": "ucinn_ascendv2__Payer_Address_Encrypted__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false,
+      "customFieldParams": {
+        "type": "lookup",
+        "customMetadata": "GP_Address_Lookup_Setting",
+        "additionalFieldsToQuery": [
+          "ucinn_ascendv2__City__c",
+          "ucinn_ascendv2__Country__c",
+          "ucinn_ascendv2__Postal_Code__c",
+          "ucinn_ascendv2__State__c"
+        ],
+        "transactionRecordPath": "payerAddressRec",
+        "label": "Payer Address",
+        "constituentId": "transactionRecords.constituentCardHolder.Id",
+        "organizationId": "transactionRecords.DonorInformation.Id"
+      },
+      "criteria": [
+        {
+          "tenderTypeCategory": "Credit Card",
+          "enableForExternalPaymentGateway": true
+        },
+        {
+          "tenderTypeCategory": "Wire",
+          "enableForExternalPaymentGateway": true
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "fieldName": "UR_Source__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "required": true
+    }
+  ],
+  [
+    {
+      "fieldName": "ucinn_ascendv2__Credit_Date__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false,
+      "required": true,
+      "toolTip": "Reporting Date",
+      "customFieldParams": {
+        "type": "date"
+        }
+    },  
+    {
+      "fieldName": "ucinn_ascendv2__Account_Type__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false,
+      "criteria": [
+        {
+          "tenderTypeCategory": "Wire",
+          "enableForExternalPaymentGateway": true
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "fieldName": "UR_Financial_Date__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false,
+      "required": true
+    }
+  ],
+  [
+    {
+      "fieldName": "UR_Deposit_Date__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false
+    }
+  ],  
+  [
+    {
+      "fieldName": "ucinn_ascendv2__Payment_Amount__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "toolTip": "This is the total amount of the payment being processed at this time. ",
+      "important": true,
+      "required": true,
+      "customFieldParams": {
+        "type": "number",
+        "formatter": "currency",
+        "eventOnBlur": true,
+        "eventOnChange": false,
+        "step": ".01"
+      }
+    },
+    {
+      "fieldName": "ucinn_ascendv2__SEC_Code__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false,
+      "criteria": [
+        {
+          "tenderTypeCategory": "Wire",
+          "enableForExternalPaymentGateway": true
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "fieldName": "UR_NPV__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false,
+      "customFieldParams": {
+        "type": "number",
+        "formatter": "currency",
+        "eventOnBlur": true,
+        "eventOnChange": false,
+        "step": ".01"
+      },
+      "criteria": [
+        {
+          "transactionRecords.TransactionInformation.Opportunity.Type": "PGCAT (Charitable Annuity Trust)"
+        },
+        {
+          "transactionRecords.TransactionInformation.Opportunity.Type": "PGCGA (Charitable Gift Annuity)"
+        },
+        {
+          "transactionRecords.TransactionInformation.Opportunity.Type": "PGCLT (Charitable Lead Trust)"
+        },
+        {
+          "transactionRecords.TransactionInformation.Opportunity.Type": "PGCRT (Charitable Remainder Trust)"
+        },
+        {
+          "transactionRecords.TransactionInformation.Opportunity.Type": "PGDAF (Distribution from outside Donor Advised Fund)"
+        },
+        {
+          "transactionRecords.TransactionInformation.Opportunity.Type": "PGDEF (Deferred Gift)"
+        },
+        {
+          "transactionRecords.TransactionInformation.Opportunity.Type": "PGEST (Realized Estate Gift)"
+        },
+        {
+          "transactionRecords.TransactionInformation.Opportunity.Type": "PGHBT (Charitable Remainder Trust Held by Others)"
+        },
+        {
+          "transactionRecords.TransactionInformation.Opportunity.Type": "PGIRA (Distribution from IRA)"
+        },
+        {
+          "transactionRecords.TransactionInformation.Opportunity.Type": "PGPIF (Pooled Income Fund)"
+        },
+        {
+          "transactionRecords.TransactionInformation.Opportunity.Type": "PGRLE (Retained Life Estate)"
+        }, 
+        {
+          "tenderTypeCategory": "Stock Gift"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "fieldName": "custom__Gift_Amount__c",
+      "disabled": true,
+      "toolTip": "This is a read-only field that is calculated based on the setting in; Custom Metadata Types | Gift Processing Settings | Payment Method to show the amount of the payment that is a gift.",
+      "criteria": [
+        {
+          "tenderTypeCategory": "Cash",
+          "transactionRecords.TransactionInformation.Opportunity.Type": "$notEqual('Recurring')"
+        },
+        {
+          "tenderTypeCategory": "Credit Card",
+          "transactionRecords.TransactionInformation.Opportunity.Type": "$notEqual('Recurring')"
+        },
+        {
+          "tenderTypeCategory": "Wire",
+          "transactionRecords.TransactionInformation.Opportunity.Type": "$notEqual('Recurring')"
+        },
+        {
+          "tenderTypeCategory": "Check",
+          "transactionRecords.TransactionInformation.Opportunity.Type": "$notEqual('Recurring')"
+        },
+        {
+          "tenderTypeCategory": "Stock Gift",
+          "transactionRecords.TransactionInformation.Opportunity.Type": "$notEqual('Recurring')"
+        }
+      ],
+      "customFieldParams": {
+        "type": "number",
+        "label": "Gift Amount",
+        "formatter": "currency",
+        "step": ".01"
+      }
+    }
+  ],
+  [
+    {
+      "fieldName": "ucinn_ascendv2__Non_Gift_Amount__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "toolTip": "This is the total amount of the payment that is allocated to non-gift items.",
+      "important": false,
+      "disabled": true,
+      "customFieldParams": {
+        "type": "number",
+        "formatter": "currency",
+        "step": ".01"
+      },
+      "criteria": [
+        {
+          "tenderTypeCategory": "Cash",
+          "nonGiftItemsEnabled": true,
+          "transactionRecords.TransactionInformation.Opportunity.Type": "$notEqual('Recurring')"
+        },
+        {
+          "tenderTypeCategory": "Credit Card",
+          "nonGiftItemsEnabled": true,
+          "transactionRecords.TransactionInformation.Opportunity.Type": "$notEqual('Recurring')"
+        },
+        {
+          "tenderTypeCategory": "Wire",
+          "nonGiftItemsEnabled": true,
+          "transactionRecords.TransactionInformation.Opportunity.Type": "$notEqual('Recurring')"
+        },
+        {
+          "tenderTypeCategory": "Check",
+          "nonGiftItemsEnabled": true,
+          "transactionRecords.TransactionInformation.Opportunity.Type": "$notEqual('Recurring')"
+        },
+        {
+          "tenderTypeCategory": "Stock Gift",
+          "nonGiftItemsEnabled": true,
+          "transactionRecords.TransactionInformation.Opportunity.Type": "$notEqual('Recurring')"
+        }
+      ]
+    },
+    {
+      "fieldName": "ucinn_ascendv2__Non_Gift_Amount__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "toolTip": "This is the total amount of the payment that is allocated to non-gift items.",
+      "important": false,
+      "disabled": false,
+      "customFieldParams": {
+        "type": "number",
+        "formatter": "currency",
+        "eventOnBlur": true,
+        "eventOnChange": false,
+        "step": ".01"
+      },
+      "criteria": [
+        {
+          "tenderTypeCategory": "Cash",
+          "nonGiftItemsEnabled": false,
+          "transactionRecords.TransactionInformation.Opportunity.Type": "$notEqual('Recurring')"
+        },
+        {
+          "tenderTypeCategory": "Credit Card",
+          "nonGiftItemsEnabled": false,
+          "transactionRecords.TransactionInformation.Opportunity.Type": "$notEqual('Recurring')"
+        },
+        {
+          "tenderTypeCategory": "Wire",
+          "nonGiftItemsEnabled": false,
+          "transactionRecords.TransactionInformation.Opportunity.Type": "$notEqual('Recurring')"
+        },
+        {
+          "tenderTypeCategory": "Check",
+          "nonGiftItemsEnabled": false,
+          "transactionRecords.TransactionInformation.Opportunity.Type": "$notEqual('Recurring')"
+        },
+        {
+          "tenderTypeCategory": "Stock Gift",
+          "nonGiftItemsEnabled": false,
+          "transactionRecords.TransactionInformation.Opportunity.Type": "$notEqual('Recurring')"
+        }
+      ]
+    },
+    {
+      "fieldName": "ucinn_ascendv2__Subscription_ID__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false,
+      "editable": false,
+      "criteria": [
+        {
+          "tenderTypeCategory": "Wire",
+          "enableForExternalPaymentGateway": true
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "fieldName": "ucinn_ascendv2__Send_to_G_L__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false
+    }
+  ],
+  [
+    {
+      "fieldName": "ucinn_ascendv2__Is_Tax_Receipt__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false
+    }
+  ],      
+  [
+    {
+      "fieldName": "UR_Hold_Receipt_For_Review__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false,
+      "criteria": [
+        {
+          "isDefault": false
+        }
+      ] 
+    }   
+  ],
+  [
+    {
+      "fieldName": "UR_Annual_Receipt_Only__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "criteria": [
+        {
+          "isDefault": false
+        }
+      ] 
+    }
+  ],
+  [
+    {
+      "fieldName": "UR_Anonymous_Type__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "criteria": [
+        {
+          "isDefault": false
+        }
+      ] 
+    }    
+  ],
+  [
+    {
+      "fieldName": "ucinn_ascendv2__Notes__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false
+    }
+  ],
+  [
+    {
+      "fieldName": "ucinn_ascendv2__Proposal__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "customFieldParams": {
+        "type": "lookup",
+        "customMetadata": "Gift_Processing_Opp_Contact_Lookup",
+        "recordId": "transactionRecords.DonorInformation.Id",
+        "donorRecord": "transactionRecords.DonorInformation",
+        "label": "Proposal",
+        "sobjectName": "Opportunity"
+      },
+      "criteria": [
+        {
+          "transactionRecords.isContactDonor": true
+        }
+      ]
+    },
+    {
+      "fieldName": "ucinn_ascendv2__Proposal__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "customFieldParams": {
+        "type": "lookup",
+        "customMetadata": "Gift_Processing_Opp_Account_Lookup",
+        "recordId": "transactionRecords.DonorInformation.Id",
+        "label": "Proposal",
+        "donorRecord": "transactionRecords.DonorInformation",
+        "sobjectName": "Opportunity"
+      },
+      "criteria": [
+        {
+          "transactionRecords.isContactDonor": false
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "fieldName": "ucinn_ascendv2__Adjustment_Reason_v1__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "required": true,
+      "changeLayout": true,
+      "customFieldParams": {
+        "type": "multiselectpicklist",
+        "customPicklistExclusions": [
+          "Written Off",
+          "Cancelled",
+          "Terminated"
+        ]
+      },
+      "criteria": [
+        {
+          "isAdjustment": true,
+          "isView": false
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "fieldName": "Description",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "required": false,
+      "criteria": [
+        {
+          "isAdjustment": true,
+          "isView": false
+        }
+      ]
+    }
+  ],
+  [    
+    {
+    "fieldName": "BLANK_1"
+    },
+    {
+      "fieldName": "UR_Giving_Form__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "criteria": [
+        {
+          "isDefault": false
+        }
+      ] 
+    }
+  ],
+  [    
+    {
+    "fieldName": "BLANK_1"
+    },
+    {
+      "fieldName": "UR_Annual_Fund__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "criteria": [
+        {
+          "isDefault": false
+        }
+      ] 
+    }
+  ],
+  [    
+    {
+    "fieldName": "BLANK_1"
+    },
+    {
+      "fieldName": "UR_Annual_Giving_Exception__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false,
+      "criteria": [
+        {
+          "isDefault": false
+        }
+      ] 
+    }
+  ],
+  [
+    {
+    "fieldName": "BLANK_1"
+    },
+    {
+      "fieldName": "UR_Approved_by_Leadership__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "criteria": [
+        {
+          "isDefault": false
+        }
+      ] 
+    }
+  ],    
+  [    
+    {
+    "fieldName": "BLANK_1"
+    },
+    {
+      "fieldName": "UR_Life_Income_Beneficiary_Text__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "criteria": [
+        {
+          "isDefault": false
+        }
+      ] 
+    }
+  ],
+  [    
+    {
+    "fieldName": "BLANK_1"
+    },
+    {
+      "fieldName": "UR_Life_Income_Beneficiary_2_Text__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "criteria": [
+        {
+          "isDefault": false
+        }
+      ] 
+    }
+  ],
+  [    
+    {
+    "fieldName": "BLANK_1"
+    },
+    {
+      "fieldName": "UR_Life_Income_Beneficiary_Comments__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "criteria": [
+        {
+          "isDefault": false
+        }
+      ] 
+    }
+  ],
+  [    
+    {
+    "fieldName": "BLANK_1"
+    },  
+    {
+      "fieldName": "UR_MAG_Membership__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "criteria": [
+        {
+          "isDefault": false
+        }
+      ] 
+    }
+  ],
+  [
+    {
+    "fieldName": "BLANK_1"
+    },  
+    {
+      "fieldName": "ucinn_ascendv2__Check_Date__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false,
+      "criteria": [
+        {
+          "tenderTypeCategory": "Check"
+        }
+      ]
+    }
+  ],
+  [
+  {
+    "fieldName": "BLANK_1"
+    },  
+  {
+      "fieldName": "ucinn_ascendv2__Check_Number__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false,
+      "criteria": [
+        {
+          "tenderTypeCategory": "Check"
+        }
+      ]
+    }
+  ],
+  [
+    {
+    "fieldName": "BLANK_1"
+    },
+    {
+      "fieldName": "ucinn_ascendv2__Credit_Card_Type__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false,
+      "customFieldParams": {
+        "type": "picklist"
+      },
+      "criteria": [
+        {
+          "tenderTypeCategory": "Credit Card",
+          "enableForExternalPaymentGateway": false
+        }
+      ]
+    }
+  ],
+  [
+    {
+    "fieldName": "BLANK_1"
+    },
+    {
+      "fieldName": "ucinn_ascendv2__Authorization_Code__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false,
+      "criteria": [
+        {
+          "tenderTypeCategory": "Credit Card",
+          "enableForExternalPaymentGateway": false
+        }
+      ]
+    }
+  ],
+  [
+    {
+    "fieldName": "BLANK_1"
+    },
+    {
+      "fieldName": "UR_Gift_In_Kind_Type__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false,
+      "criteria": [
+        {
+          "tenderTypeCategory": "Property",
+          "enableForExternalPaymentGateway": false
+        }
+      ]
+    }
+  ],
+  [
+    {
+    "fieldName": "BLANK_1"
+    },
+    {
+      "fieldName": "UR_Gift_In_Kind_Description__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false,
+      "criteria": [
+        {
+          "tenderTypeCategory": "Property",
+          "enableForExternalPaymentGateway": false
+        }
+      ]
+    }
+  ],
+  [
+    {
+    "fieldName": "BLANK_1"
+    },
+    {
+      "fieldName": "UR_Liquidated_to_Cash__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false,
+      "criteria": [
+        {
+          "tenderTypeCategory": "Property",
+          "enableForExternalPaymentGateway": false
+        }
+      ]
+    }
+  ],
+  [
+    {
+    "fieldName": "BLANK_1"
+    },
+    {
+      "fieldName": "UR_Insurance_Vendor__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false,
+      "criteria": [
+        {
+          "tenderTypeCategory": "Wire",
+          "enableForExternalPaymentGateway": false
+        }
+      ]
+    }
+  ],
+  [
+    {
+    "fieldName": "BLANK_1"
+    },
+    {
+      "fieldName": "UR_Policy_Date__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false,
+      "criteria": [
+        {
+          "tenderTypeCategory": "Wire",
+          "enableForExternalPaymentGateway": false
+        }
+      ]
+    }
+  ],
+  [
+    {
+    "fieldName": "BLANK_1"
+    },
+    {
+      "fieldName": "UR_Policy_Type__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false,
+      "criteria": [
+        {
+          "tenderTypeCategory": "Wire",
+          "enableForExternalPaymentGateway": false
+        }
+      ]
+    }
+  ]
+]

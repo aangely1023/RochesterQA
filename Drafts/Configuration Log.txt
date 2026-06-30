@@ -1,0 +1,146 @@
+Production: 
+    Constituent Duplicate Management: 
+	Report Type Created: Constituent_Duplicates
+	Report Created: Constituent Duplicate Reports
+
+    Administrative:
+	Page Layout Updated: 
+    agf__ADM_Work__c - User 
+    agf__ADM_Acceptance_Criterion__c - Attain Acceptance Criterion Layout
+    Tester__c - Attain Tester Layout
+    Tester__c - Tester Layout
+
+    Custom field (and Permissions): 
+    agf__ADM_Acceptance_Criterion__c.UR_Recommended_Test_Step (R/E on two admin permission sets, R only on User permission set)
+    Tester__c.UR_Recommended_Test_Step (Formula to AC, same permissions)
+
+Staging:
+    Constituent Duplicate Management: 
+	    Various Matching/Duplicate Rules
+
+Sprint 8 
+    Custom Metadata Updates
+        ucinn_ascendv2__Utility_Lookup_Setting__mdt.Gift_Processing_Contact_Lookup [Functionality still under consideration]
+        ucinn_ascendv2__Utility_Lookup_Setting__mdt.Gift_Processing_Account_Lookup [Functionality still under consideration]
+        ucinn_ascendv2__Gift_Processing_Tables_Setting__mdt.Expedited_Pledge_Information_Table [Bug/Defect/Update needed for checkbox values]
+        ucinn_ascendv2__Gift_Processing_Setting__mdt.Gift_Processing_Setting
+          
+    New Metadata 
+        ucinn_ascendv2__Related_List_Setting__mdt.RelatedList_Disbursements[Functionality not working; troubleshooting TBD]
+        ucinn_ascendv2__Giving_Details_Display_Setting__mdt.Constituent
+        ucinn_ascendv2__Giving_Details_Display_Setting__mdt.Household
+        ucinn_ascendv2__Giving_Details_Display_Setting__mdt.Organization
+        ucinn_ascendv2__Giving_Details_Util_Table_Setting__mdt.Pledge_Source
+        ucinn_ascendv2__Giving_Details_Util_Table_Setting__mdt.Outright_Source
+        ucinn_ascendv2__Giving_Details_Util_Table_Setting__mdt.Pledge_Payment_Source
+        ucinn_ascendv2__Giving_Details_Util_Table_Setting__mdt.Recurring_Gift_Source
+        ucinn_ascendv2__Giving_Details_Util_Table_Setting__mdt.Recurring_Gift_Payment_Source
+        ucinn_ascendv2__Giving_Details_Util_Table_Setting__mdt.Matching_Gift_Source
+        ucinn_ascendv2__Giving_Details_Util_Table_Setting__mdt.Matching_Gift_Payment_Source
+        ucinn_ascendv2__Giving_Details_Util_Table_Setting__mdt.Pledge_Session_Name
+        ucinn_ascendv2__Giving_Details_Util_Table_Setting__mdt.Outright_Session_Name
+	    ucinn_ascendv2__Giving_Details_Util_Table_Setting__mdt.Pledge_Payment_Session_Name
+        ucinn_ascendv2__Giving_Details_Util_Table_Setting__mdt.Recurring_Gift_Session_Name
+        ucinn_ascendv2__Giving_Details_Util_Table_Setting__mdt.Recurring_Gift_Payment_Session_Name
+        ucinn_ascendv2__Giving_Details_Util_Table_Setting__mdt.Matching_Gift_Session_Name
+        ucinn_ascendv2__Giving_Details_Util_Table_Setting__mdt.Matching_Gift_Payment_Session_Name
+        ucinn_ascendv2__Giving_Details_Util_Table_Setting__mdt.Pledge_Session_Operator_Name
+        ucinn_ascendv2__Giving_Details_Util_Table_Setting__mdt.Outright_Session_Operator_Name
+        ucinn_ascendv2__Giving_Details_Util_Table_Setting__mdt.Pledge_Payment_Session_Operator_Name
+        ucinn_ascendv2__Giving_Details_Util_Table_Setting__mdt.Recurring_Gift_Session_Operator_Name
+        ucinn_ascendv2__Giving_Details_Util_Table_Setting__mdt.Recurring_Gift_Pmt_Session_Operator_Name
+        ucinn_ascendv2__Giving_Details_Util_Table_Setting__mdt.Matching_Gift_Session_Operator_Name
+        ucinn_ascendv2__Giving_Details_Util_Table_Setting__mdt.Matching_Gift_Pymt_Session_Operator_Name
+        ucinn_ascendv2__Giving_Details_Util_Table_Setting__mdt.Pledge_Session_Description
+        ucinn_ascendv2__Giving_Details_Util_Table_Setting__mdt.Pledge_Payment_Session_Description
+        ucinn_ascendv2__Giving_Details_Util_Table_Setting__mdt.Outright_Session_Description
+        ucinn_ascendv2__Giving_Details_Util_Table_Setting__mdt.Recurring_Gift_Session_Description
+        ucinn_ascendv2__Giving_Details_Util_Table_Setting__mdt.Recurring_Gift_Payment_Session_Descr
+        ucinn_ascendv2__Giving_Details_Util_Table_Setting__mdt.Matching_Gift_Payment_Session_Descr
+        ucinn_ascendv2__Giving_Details_Util_Table_Setting__mdt.Matching_Gift_Session_Description
+        ucinn_ascendv2__Giving_Details_Util_Table_Setting__mdt.Pledge_Payment_Tender_Type
+        ucinn_ascendv2__Giving_Details_Util_Table_Setting__mdt.Outright_Tender_Type
+        ucinn_ascendv2__Giving_Details_Util_Table_Setting__mdt.Recurring_Gift_Tender_Type
+        ucinn_ascendv2__Giving_Details_Util_Table_Setting__mdt.Recurring_Gift_Payment_Tender_Type
+        ucinn_ascendv2__Giving_Details_Util_Table_Setting__mdt.Matching_Gift_Payment_Tender_Type
+        ucinn_ascendv2__Giving_Details_Util_Table_Setting__mdt.Pledge_Appeal_Code
+        ucinn_ascendv2__Giving_Details_Util_Table_Setting__mdt.Outright_Appeal_Code
+	    ucinn_ascendv2__Giving_Details_Util_Table_Setting__mdt.Pledge_Payment_Appeal_Code
+        ucinn_ascendv2__Giving_Details_Util_Table_Setting__mdt.Recurring_Gift_Appeal_Code
+        ucinn_ascendv2__Giving_Details_Util_Table_Setting__mdt.Recurring_Gift_Payment_Appeal_Code
+        ucinn_ascendv2__Giving_Details_Util_Table_Setting__mdt.Matching_Gift_Appeal_Code
+        ucinn_ascendv2__Giving_Details_Util_Table_Setting__mdt.Matching_Gift_Payment_Appeal_Code
+
+    Lightning Page Update: 
+        UR_Expedited_Gift_ProcessingV2
+        
+    Review Transaction: 
+    New Record Type: Rochester_Giving_Constituent, Rochester_Giving_Organization
+    New Page Layout: Rochester Giving
+    New Metadata: 
+        ucinn_ascendv2__Review_Transaction_Prefix__mdt.UR_Giving_Constituent 
+        ucinn_ascendv2__Review_Transaction_Prefix__mdt.UR_Giving_Organization
+    New Fields: 
+        UR_Location_Id__c
+        UR_Store_Name__c
+        UR_Update_External_ID__c
+        UR_Current_User_Owner__c [And related list; MY RTV2]
+        UR_Campaign_External_ID
+	    UR_Company_Name__c
+    Field Updates: 
+        ucinn_ascendv2__Hard_and_Soft_Credit_Type_1_1__c
+
+    Opportunity: 
+    Record Type Update: Pledge, Recurring Gift, Gift
+    Field Update: ucinn_ascendv2__Adjustment_Reason_v1__c
+    Layout Update: Opportunity - Gift Layout [Make "Type" Read Only again]
+
+    Payment: 
+    Field Update: ucinn_ascendv2__Adjustment_Reason_v1__c
+    New Fields: 
+    UR_Giving_Form__c
+    UR_Annual_Receipt_Only__c
+    UR_Annual_Fund__c
+    UR_Approved_by_Leadership__c
+    UR_MAG_Membership__c
+    UR_Life_Income_Beneficiary_Text__c
+    UR_Life_Income_Beneficiary__c
+    UR_Life_Income_Beneficiary_2_Text__c
+    UR_Life_Income_Beneficiary_2__c
+    UR_Life_Income_Beneficiary_Comments__c
+
+    Session: 
+    Layout Updates: Session Layout
+
+    Profile Updates: 
+    RTV2 record type/defaults: 
+        General Advancement
+        System Administrator
+        Delegated Admin Fund
+    
+    Permission Set Updates: 
+        Field Level throughout: 
+            Delegated admin Fund    
+            ascend admin
+    
+    New Custom Setting 
+        Review Transaction Prefixes Detail - Rochester Giving Constituent
+        Review Transaction Prefixes Detail - Rochester Giving Organization
+
+    UI Configurations
+        Related_DesPayInfo_NGI
+        Related_DesPayInfo_PP_NGI
+        Pledge_Payment
+    
+    Relationship object: 
+        New Field: 
+        UR_Constituent_Donor_ID__c
+    
+    Payment adjustments POC: 
+        Field History Tracking on Payment (all 21 custom fields used in UI)
+            New Fields
+	            Custom Field Adjusted
+	            Custom Field Last Adjustment Date
+            Payment Flow
+
+

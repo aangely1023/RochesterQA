@@ -1,0 +1,2990 @@
+{
+  "DesignationDetailInformation": {
+    "componentHandledEvents": [
+      {
+        "event": "designationDetailCalculation",
+        "priority": 0,
+        "extraData": [
+          "transactionRecords.TransactionInformation.Opportunity",
+          "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+          "transactionRecords.DesignationDetailInformation",
+          "tenderTypeCategory",
+          "transactionRecords.TransactionInformation.PaymentSummary"
+        ]
+      }
+    ],
+    "fieldHandledEvents": {
+      "ucinn_ascendv2__Designation_Detail__c": {
+        "custom__Stock_Percentage__c": [
+          {
+            "event": "amountChange",
+            "priority": 1,
+            "indexed": true,
+            "extraData": [
+              "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+              "transactionRecords.TransactionInformation.PaymentSummary",
+              "transactionRecords.DesignationDetailInformation"
+            ]
+          },
+          {
+            "event": "paymentAmountChange",
+            "extraData": [
+              "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+              "transactionRecords.TransactionInformation.PaymentSummary",
+              "transactionRecords.DesignationDetailInformation"
+            ]
+          },
+          {
+            "event": "stockPaymentAmountChange",
+            "extraData": [
+              "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+              "transactionRecords.TransactionInformation.PaymentSummary",
+              "transactionRecords.DesignationDetailInformation"
+            ]
+          }
+        ],
+        "ucinn_ascendv2__Amount__c": [
+          {
+            "event": "designationDetailStockPercentChange",
+            "chain": true,
+            "priority": 0,
+            "indexed": true,
+            "extraData": [
+              "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+              "transactionRecords.TransactionInformation.PaymentSummary",
+              "transactionRecords.DesignationDetailInformation"
+            ]
+          },
+          {
+            "event": "paymentAmountChange",
+            "priority": 0,
+            "extraData": [
+              "transactionRecords.DesignationDetailInformation",
+              "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+              "transactionType"
+            ]
+          },
+          {
+            "event": "stockPaymentAmountChange",
+            "priority": 1,
+            "extraData": [
+              "transactionRecords.DesignationDetailInformation",
+              "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+              "transactionType"
+            ]
+          },
+          {
+            "event": "nonGiftAmountChange",
+            "priority": 1,
+            "extraData": [
+              "transactionRecords.DesignationDetailInformation",
+              "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+              "transactionType"
+            ]
+          },
+          {
+            "event": "opportunityAmountChange",
+            "priority": 0,
+            "extraData": [
+              "transactionRecords.DesignationDetailInformation",
+              "transactionRecords.TransactionInformation.Opportunity",
+              "transactionType"
+            ]
+          },
+          {
+            "event": "membershipLevelChange",
+            "priority": 1,
+            "indexed": true
+          },
+          {
+            "event": "discountPercentageChange",
+            "indexed": true,
+            "chain": true,
+            "extraData": [
+              "transactionRecords.DesignationDetailInformation"
+            ]
+          },
+          {
+            "event": "designationDetailNonGiftAmountChange",
+            "priority": 0,
+            "indexed": true,
+            "extraData": [
+              "transactionRecords.DesignationDetailInformation",
+              "transactionType",
+              "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c"
+            ]
+          }
+        ],
+        "ucinn_ascendv2__Non_Gift_Amount__c": [
+          {
+            "event": "nonGiftAmountChange",
+            "priority": 0,
+            "extraData": [
+              "transactionRecords.DesignationDetailInformation",
+              "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c"
+            ]
+          },
+          {
+            "event": "nonGiftTotalChange",
+            "chain": true,
+            "indexed": true,
+            "extraData": [
+              "transactionRecords.AssetInformation"
+            ]
+          },
+          {
+            "event": "assetNonGiftDelete",
+            "chain": true,
+            "indexed": true,
+            "extraData": [
+              "transactionRecords.AssetInformation"
+            ]
+          },
+          {
+            "event": "membershipLevelChange",
+            "chain": true,
+            "indexed": true,
+            "priority": 2,
+            "extraData": [
+              "transactionRecords.AssetInformation",
+              "transactionRecords.DesignationDetailInformation",
+              "nonGiftItemsEnabled"
+            ]
+          }
+        ],
+        "ucinn_ascendv2__Face_Value__c": [
+          {
+            "event": "faceValueAmountChange",
+            "priority": 0,
+            "extraData": [
+              "transactionRecords.DesignationDetailInformation"
+            ]
+          }
+        ],
+        "custom__Gift_Amount__c": [
+          {
+            "event": "amountChange",
+            "fireOnPrepopulation": true,
+            "extraData": [
+              "transactionRecords.DesignationDetailInformation",
+              "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+              "transactionType"
+            ],
+            "indexed": true
+          },
+          {
+            "event": "designationDetailNonGiftAmountChange",
+            "fireOnPrepopulation": true,
+            "extraData": [
+              "transactionRecords.DesignationDetailInformation",
+              "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+              "transactionType"
+            ],
+            "indexed": true
+          },
+          {
+            "event": "paymentAmountChange",
+            "fireOnPrepopulation": true,
+            "extraData": [
+              "transactionRecords.DesignationDetailInformation",
+              "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+              "transactionType"
+            ]
+          },
+          {
+            "event": "stockPaymentAmountChange",
+            "extraData": [
+              "transactionRecords.DesignationDetailInformation",
+              "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+              "transactionType"
+            ]
+          },
+          {
+            "event": "nonGiftAmountChange",
+            "fireOnPrepopulation": true,
+            "extraData": [
+              "transactionRecords.DesignationDetailInformation",
+              "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+              "transactionType"
+            ]
+          },
+          {
+            "event": "assetNonGiftDelete",
+            "indexed": true,
+            "extraData": [
+              "transactionRecords.AssetInformation",
+              "transactionRecords.DesignationDetailInformation"
+            ]
+          }
+        ],
+        "ucinn_ascendv2__Acknowledgement_Description_Formula__c": [
+          {
+            "event": "designationChange",
+            "fieldPath": "ucinn_ascendv2__Designation_Name__c",
+            "indexed": true
+          },
+          {
+            "event": "membershipLevelChange",
+            "priority": 1,
+            "fieldPath": "ucinn_ascendv2__Giving_Society__r.ucinn_ascendv2__Designation__r.ucinn_ascendv2__Designation_Name__c",
+            "indexed": true
+          }
+        ],
+        "ucinn_ascendv2__G_L_Account__c": [
+          {
+            "event": "designationChange",
+            "fieldPath": "ucinn_ascendv2__G_L_Account__c",
+            "indexed": true
+          },
+          {
+            "event": "membershipLevelChange",
+            "priority": 1,
+            "fieldPath": "ucinn_ascendv2__Designation__r.ucinn_ascendv2__G_L_Account__c",
+            "indexed": true
+          },
+          {
+            "event": "productChange",
+            "priority": 1,
+            "fieldPath": "ucinn_ascendv2__Designation__r.ucinn_ascendv2__G_L_Account__c",
+            "indexed": true
+          }
+        ],
+        "ucinn_ascendv2__Designation__c": [
+          {
+            "event": "membershipLevelChange",
+            "priority": 1,
+            "fieldPath": "ucinn_ascendv2__Designation__c",
+            "indexed": true
+          }
+        ],
+        "ucinn_ascendv2__Original_Amount__c": [
+          {
+            "event": "membershipLevelChange",
+            "priority": 1,
+            "indexed": true
+          }
+        ],
+        "ucinn_ascendv2__Discount_Percentage__c": [
+          {
+            "event": "membershipLevelChange",
+            "priority": 1,
+            "indexed": true,
+            "baseDefault": "0.00"
+          },
+          {
+            "event": "amountChange",
+            "indexed": true,
+            "extraData": [
+              "transactionRecords.DesignationDetailInformation"
+            ]
+          }
+        ],
+        "ucinn_ascendv2__Recipient__c": [
+          {
+            "event": "membershipLevelChange",
+            "priority": 1,
+            "indexed": true,
+            "extraData": [
+              "transactionRecords.DonorInformation.Id",
+              "transactionRecords.DesignationDetailInformation"
+            ]
+          }
+        ],
+        "ucinn_ascendv2__Account_Recipient__c": [
+          {
+            "event": "membershipLevelChange",
+            "priority": 1,
+            "indexed": true,
+            "extraData": [
+              "transactionRecords.DonorInformation.Id",
+              "transactionRecords.DesignationDetailInformation"
+            ]
+          }
+        ],
+        "ucinn_ascendv2__Expiration_Date__c": [
+          {
+            "event": "membershipLevelChange",
+            "priority": 1,
+            "indexed": true,
+            "extraData": [
+              "transactionRecords.DonorInformation.Id",
+              "transactionType"
+            ]
+          },
+          {
+            "event": "recipientChange",
+            "indexed": true,
+            "extraData": [
+              "transactionRecords.DesignationDetailInformation",
+              "transactionType"
+            ]
+          },
+          {
+            "event": "accountRecipientChange",
+            "indexed": true,
+            "extraData": [
+              "transactionRecords.DesignationDetailInformation",
+              "transactionType"
+            ]
+          }
+        ],
+        "ucinn_ascendv2__Anniversary_Date__c": [
+          {
+            "event": "membershipLevelChange",
+            "priority": 1,
+            "indexed": true,
+            "extraData": [
+              "transactionRecords.DonorInformation.Id"
+            ]
+          },
+          {
+            "event": "recipientChange",
+            "indexed": true,
+            "extraData": [
+              "transactionRecords.DesignationDetailInformation"
+            ]
+          },
+          {
+            "event": "accountRecipientChange",
+            "indexed": true,
+            "extraData": [
+              "transactionRecords.DesignationDetailInformation"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "TransactionInformation": {
+    "PaymentSummary": {
+      "custom__Payment_Summary_Remaining_Amount__c": [
+        {
+          "event": "paymentAmountChange",
+          "extraData": [
+            "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+            "transactionRecords.TransactionInformation.PaymentSummary"
+          ]
+        },
+        {
+          "event": "stockPaymentAmountChange",
+          "extraData": [
+            "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+            "transactionRecords.TransactionInformation.PaymentSummary"
+          ]
+        }
+      ],
+      "custom__Payment_Summary_Remaining_Non_Gift_Amount__c": [
+        {
+          "event": "nonGiftAmountChange",
+          "priority": 1,
+          "extraData": [
+            "transactionRecords.TransactionInformation.PaymentSummary"
+          ]
+        }
+      ]
+    },
+    "ucinn_ascendv2__Payment__c": {
+      "custom__Gift_Amount__c": [
+        {
+          "event": "installmentAmountToPayChange",
+          "priority": 2,
+          "extraData": [
+            "transactionRecords.DesignationPaymentInformation",
+            "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+            "isCreation",
+            "nonGiftItemsEnabled"
+          ]
+        },
+        {
+          "event": "paymentAmountChange",
+          "fireOnPrepopulation": true,
+          "extraData": [
+            "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+            "transactionRecords.TransactionInformation.PaymentSummary",
+            "transactionRecords.DesignationDetailInformation"
+          ]
+        },
+        {
+          "event": "stockPaymentAmountChange",
+          "extraData": [
+            "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+            "transactionRecords.TransactionInformation.PaymentSummary",
+            "transactionRecords.DesignationDetailInformation"
+          ]
+        },
+        {
+          "event": "amountChange",
+          "fireOnPrepopulation": true,
+          "extraData": [
+            "transactionType",
+            "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+            "transactionRecords.DesignationDetailInformation"
+          ]
+        },
+        {
+          "event": "nonGiftAmountChange",
+          "fireOnPrepopulation": true,
+          "extraData": [
+            "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c"
+          ]
+        },
+        {
+          "event": "designationDetailDelete",
+          "extraData": [
+            "transactionRecords.DesignationDetailInformation",
+            "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c"
+          ]
+        },
+        {
+          "event": "paymentInformationNonGiftAmountChange",
+          "extraData": [
+            "transactionRecords.DesignationPaymentInformation",
+            "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+            "isToPledgePaymentAdjustment",
+            "transactionType",
+            "tenderTypeCategory",
+            "allocatePaymentBy",
+            "nonGiftItemsEnabled",
+            "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.custom__Gift_Amount__c"
+          ]
+        },
+        {
+          "event": "designationPaymentDelete",
+          "extraData": [
+            "transactionRecords.DesignationPaymentInformation",
+            "isEdit",
+            "transactionType",
+            "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c"
+          ]
+        },
+        {
+          "event": "nonGiftTotalChange",
+          "extraData": [
+            "transactionRecords.AssetPaymentInformation",
+            "transactionRecords.DesignationPaymentInformation"
+          ]
+        },
+        {
+          "event": "designationDetailNonGiftAmountChange",
+          "extraData": [
+            "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c"
+          ]
+        },
+        {
+          "event": "assetNonGiftDelete",
+          "extraData": [
+            "transactionRecords.AssetInformation",
+            "transactionRecords.DesignationDetailInformation"
+          ]
+        }
+      ],
+      "ucinn_ascendv2__Non_Gift_Amount__c": [
+        {
+          "event": "installmentAmountToPayChange",
+          "priority": 1,
+          "extraData": [
+            "transactionRecords.DesignationPaymentInformation",
+            "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+            "isCreation",
+            "nonGiftItemsEnabled"
+          ]
+        },
+        {
+          "event": "designationDetailNonGiftAmountChange",
+          "extraData": [
+            "transactionRecords.DesignationDetailInformation",
+            "nonGiftItemsEnabled",
+            "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c"
+          ]
+        },
+        {
+          "event": "paymentInformationNonGiftAmountChange",
+          "priority": 0,
+          "extraData": [
+            "transactionRecords.DesignationPaymentInformation",
+            "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+            "isEdit",
+            "transactionType",
+            "allocatePaymentBy",
+            "nonGiftItemsEnabled"
+          ]
+        },
+        {
+          "event": "designationPaymentDelete",
+          "extraData": [
+            "transactionRecords.DesignationPaymentInformation",
+            "isEdit",
+            "transactionType",
+            "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c"
+          ]
+        },
+        {
+          "event": "nonGiftTotalChange",
+          "extraData": [
+            "transactionRecords.AssetInformation",
+            "transactionRecords.AssetPaymentInformation"
+          ]
+        },
+        {
+          "event": "assetNonGiftDelete",
+          "extraData": [
+            "transactionRecords.AssetInformation"
+          ]
+        },
+        {
+          "event": "designationDetailDelete",
+          "extraData": [
+            "transactionRecords.DesignationDetailInformation",
+            "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+            "nonGiftItemsEnabled"
+          ]
+        },
+        {
+          "event": "paymentAmountChange",
+          "priority": 2,
+          "extraData": [
+            "transactionRecords.AssetPaymentInformation",
+            "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+            "transactionType",
+            "nonGiftItemsEnabled",
+            "transactionRecords.DesignationPaymentInformation"
+          ]
+        },
+        {
+          "event": "stockPaymentAmountChange",
+          "priority": 3,
+          "extraData": [
+            "transactionRecords.AssetPaymentInformation",
+            "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+            "transactionType",
+            "nonGiftItemsEnabled",
+            "transactionRecords.DesignationPaymentInformation"
+          ]
+        }
+      ],
+      "ucinn_ascendv2__Is_Anonymous__c": [
+        {
+          "event": "donorChange",
+          "extraData": [
+            "transactionRecords.DonorInformation",
+            "transactionRecords.PayerInformation"
+          ]
+        }
+      ],
+      "ucinn_ascendv2__Payment_Amount__c": [
+        {
+          "event": "membershipLevelChange",
+          "priority": 1,
+          "extraData": [
+            "transactionRecords.DesignationDetailInformation"
+          ]
+        },
+        {
+          "event": "productChange",
+          "priority": 1,
+          "extraData": [
+            "transactionRecords.AssetPOSInformation",
+            "transactionRecords.AssetPOSPaymentInformation"
+          ]
+        },
+        {
+          "event": "assetPOSDelete",
+          "priority": 0,
+          "extraData": [
+            "transactionRecords.AssetPOSInformation",
+            "transactionRecords.AssetPOSPaymentInformation"
+          ]
+        },
+        {
+          "event": "discountPercentageChange",
+          "extraData": [
+            "transactionRecords.DesignationDetailInformation"
+          ]
+        },
+        {
+          "event": "designationPaymentDelete",
+          "extraData": [
+            "transactionRecords.DesignationPaymentInformation",
+            "isEdit",
+            "transactionType",
+            "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c"
+          ]
+        },
+        {
+          "event": "designationDetailPOSDelete",
+          "extraData": [
+            "transactionRecords.DesignationDetailPOSInformation"
+          ]
+        },
+        {
+          "event": "stockDelete",
+          "chain": true,
+          "extraData": [
+            "transactionRecords.StockInformation"
+          ]
+        },
+        {
+          "event": "designationDetailPOSAmountChange",
+          "extraData": [
+            "transactionRecords.DesignationDetailPOSInformation"
+          ]
+        },
+        {
+          "event": "amountChange",
+          "priority": 0,
+          "extraData": [
+            "transactionType",
+            "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+            "transactionRecords.DesignationDetailInformation",
+            "tenderTypeCategory"
+          ]
+        },
+        {
+          "event": "assetNetPriceChange",
+          "priority": 1,
+          "extraData": [
+            "transactionRecords.AssetPOSInformation",
+            "transactionRecords.AssetPOSPaymentInformation"
+          ]
+        },
+        {
+          "event": "assetDiscountChange",
+          "extraData": [
+            "transactionRecords.AssetPOSInformation",
+            "transactionRecords.AssetPOSPaymentInformation"
+          ]
+        },
+        {
+          "event": "assetDiscountPercentageChange",
+          "extraData": [
+            "transactionRecords.AssetPOSInformation",
+            "transactionRecords.AssetPOSPaymentInformation"
+          ]
+        },
+        {
+          "event": "assetQuantityChange",
+          "extraData": [
+            "transactionRecords.AssetPOSInformation",
+            "transactionRecords.AssetPOSPaymentInformation"
+          ]
+        },
+        {
+          "event": "stockPaymentAmountChange",
+          "priority": 0,
+          "extraData": [
+            "transactionRecords.StockInformation"
+          ]
+        }
+      ]
+    },
+    "Opportunity": {
+      "Amount": [
+        {
+          "event": "membershipLevelChange",
+          "priority": 1,
+          "extraData": [
+            "transactionRecords.DesignationDetailInformation"
+          ]
+        },
+        {
+          "event": "productChange",
+          "priority": 1,
+          "extraData": [
+            "transactionRecords.AssetPOSInformation",
+            "transactionRecords.AssetPOSPaymentInformation"
+          ]
+        },
+        {
+          "event": "assetPOSDelete",
+          "priority": 0,
+          "extraData": [
+            "transactionRecords.AssetPOSInformation",
+            "transactionRecords.AssetPOSPaymentInformation"
+          ]
+        },
+        {
+          "event": "discountPercentageChange",
+          "extraData": [
+            "transactionRecords.DesignationDetailInformation"
+          ]
+        },
+        {
+          "event": "designationDetailPOSDelete",
+          "extraData": [
+            "transactionRecords.DesignationDetailPOSInformation"
+          ]
+        },
+        {
+          "event": "designationDetailPOSAmountChange",
+          "extraData": [
+            "transactionRecords.DesignationDetailPOSInformation"
+          ]
+        },
+        {
+          "event": "amountChange",
+          "priority": 0,
+          "extraData": [
+            "transactionRecords.DesignationDetailInformation",
+            "transactionRecords.TransactionInformation.Opportunity",
+            "transactionType"
+          ]
+        },
+        {
+          "event": "assetNetPriceChange",
+          "priority": 1,
+          "extraData": [
+            "transactionRecords.AssetPOSInformation",
+            "transactionRecords.AssetPOSPaymentInformation"
+          ]
+        },
+        {
+          "event": "assetDiscountChange",
+          "extraData": [
+            "transactionRecords.AssetPOSInformation",
+            "transactionRecords.AssetPOSPaymentInformation"
+          ]
+        },
+        {
+          "event": "assetDiscountPercentageChange",
+          "extraData": [
+            "transactionRecords.AssetPOSInformation",
+            "transactionRecords.AssetPOSPaymentInformation"
+          ]
+        },
+        {
+          "event": "assetQuantityChange",
+          "extraData": [
+            "transactionRecords.AssetPOSInformation",
+            "transactionRecords.AssetPOSPaymentInformation"
+          ]
+        }
+      ],
+      "Type": [
+        {
+          "event": "membershipLevelChange",
+          "priority": 0,
+          "extraData": [
+            "transactionRecords.DesignationDetailInformation",
+            "transactionType"
+          ]
+        }
+      ],
+      "ucinn_ascendv2__Is_Anonymous__c": [
+        {
+          "event": "donorChange",
+          "extraData": [
+            "transactionRecords.DonorInformation",
+            "transactionRecords.PayerInformation"
+          ]
+        }
+      ]
+    }
+  },
+  "AssetPOSInformation": {
+    "Asset": {
+      "ucinn_ascendv2__Point_of_Sale_Product__c": [
+        {
+          "event": "criteriaChange",
+          "chainOnChange": true,
+          "indexed": true,
+          "extraData": [
+            "transactionRecords.AssetPOSInformation"
+          ]
+        }
+      ],
+      "ucinn_ascendv2__Product_Picture__c": [
+        {
+          "event": "productChange",
+          "fieldPath": "ucinn_ascendv2__Picture__c",
+          "indexed": true,
+          "priority": 0
+        }
+      ],
+      "ProductFamily": [
+        {
+          "event": "productChange",
+          "fieldPath": "Family",
+          "indexed": true,
+          "priority": 0
+        }
+      ],
+      "ProductDescription": [
+        {
+          "event": "productChange",
+          "fieldPath": "Description",
+          "indexed": true,
+          "priority": 0
+        }
+      ],
+      "Price": [
+        {
+          "event": "productChange",
+          "indexed": true,
+          "priority": 0
+        }
+      ],
+      "ucinn_ascendv2__Net_Price__c": [
+        {
+          "event": "productChange",
+          "indexed": true,
+          "priority": 0
+        },
+        {
+          "event": "assetDiscountChange",
+          "indexed": true,
+          "extraData": [
+            "transactionRecords.AssetPOSInformation"
+          ]
+        },
+        {
+          "event": "assetDiscountPercentageChange",
+          "indexed": true,
+          "extraData": [
+            "transactionRecords.AssetPOSInformation"
+          ]
+        }
+      ],
+      "ucinn_ascendv2__Total__c": [
+        {
+          "event": "productChange",
+          "indexed": true,
+          "priority": 0
+        },
+        {
+          "event": "assetNetPriceChange",
+          "priority": 0,
+          "indexed": true,
+          "extraData": [
+            "transactionRecords.AssetPOSInformation"
+          ]
+        },
+        {
+          "event": "assetDiscountChange",
+          "priority": 0,
+          "indexed": true,
+          "extraData": [
+            "transactionRecords.AssetPOSInformation"
+          ]
+        },
+        {
+          "event": "assetDiscountPercentageChange",
+          "priority": 0,
+          "indexed": true,
+          "extraData": [
+            "transactionRecords.AssetPOSInformation"
+          ]
+        },
+        {
+          "event": "assetQuantityChange",
+          "priority": 0,
+          "indexed": true,
+          "extraData": [
+            "transactionRecords.AssetPOSInformation"
+          ]
+        }
+      ],
+      "ucinn_ascendv2__Discount__c": [
+        {
+          "event": "productChange",
+          "indexed": true,
+          "baseDefault": "0.00",
+          "priority": 0
+        },
+        {
+          "event": "assetNetPriceChange",
+          "priority": 0,
+          "indexed": true,
+          "extraData": [
+            "transactionRecords.AssetPOSInformation"
+          ]
+        },
+        {
+          "event": "assetDiscountPercentageChange",
+          "priority": 0,
+          "indexed": true,
+          "extraData": [
+            "transactionRecords.AssetPOSInformation"
+          ]
+        }
+      ],
+      "ucinn_ascendv2__Discount_Percentage__c": [
+        {
+          "event": "productChange",
+          "indexed": true,
+          "baseDefault": "0.00",
+          "priority": 0
+        },
+        {
+          "event": "assetNetPriceChange",
+          "priority": 0,
+          "indexed": true,
+          "extraData": [
+            "transactionRecords.AssetPOSInformation"
+          ]
+        },
+        {
+          "event": "assetDiscountChange",
+          "priority": 0,
+          "indexed": true,
+          "extraData": [
+            "transactionRecords.AssetPOSInformation"
+          ]
+        }
+      ],
+      "Quantity": [
+        {
+          "event": "productChange",
+          "indexed": true,
+          "baseDefault": 1,
+          "priority": 0
+        }
+      ],
+      "ucinn_ascendv2__Recipient__c": [
+        {
+          "event": "productChange",
+          "indexed": true,
+          "attributePath": "transactionRecords.DonorInformation.Id",
+          "priority": 0
+        }
+      ],
+      "ucinn_ascendv2__Size__c": [
+        {
+          "event": "productChange",
+          "indexed": true,
+          "fieldPath": "ucinn_ascendv2__Size__c",
+          "priority": 1
+        }
+      ],
+      "ucinn_ascendv2__Color__c": [
+        {
+          "event": "productChange",
+          "indexed": true,
+          "fieldPath": "ucinn_ascendv2__Color__c",
+          "priority": 1
+        }
+      ],
+      "ucinn_ascendv2__Material__c": [
+        {
+          "event": "productChange",
+          "indexed": true,
+          "fieldPath": "ucinn_ascendv2__Material__c",
+          "priority": 1
+        }
+      ]
+    }
+  },
+  "AssetInformation": {
+    "fieldHandledEvents": {
+      "Asset": {
+        "ProductDescription": [
+          {
+            "event": "nonGiftProductChange",
+            "fieldPath": "Description",
+            "indexed": true
+          }
+        ],
+        "Price": [
+          {
+            "event": "nonGiftProductChange",
+            "indexed": true
+          }
+        ],
+        "Quantity": [
+          {
+            "event": "nonGiftProductChange",
+            "indexed": true,
+            "baseDefault": 1
+          }
+        ],
+        "ucinn_ascendv2__Total__c": [
+          {
+            "event": "nonGiftProductChange",
+            "chain": true,
+            "indexed": true
+          },
+          {
+            "event": "nonGiftPriceChange",
+            "indexed": true,
+            "chain": true,
+            "extraData": [
+              "transactionRecords.AssetInformation"
+            ]
+          },
+          {
+            "event": "nonGiftQuantityChange",
+            "indexed": true,
+            "chain": true,
+            "extraData": [
+              "transactionRecords.AssetInformation"
+            ]
+          }
+        ]
+      }
+    },
+    "componentHandledEvents": [
+      {
+        "event": "membershipLevelChange",
+        "priority": 1
+      }
+    ]
+  },
+  "AssetPaymentInformation": {
+    "fieldHandledEvents": {
+      "Asset": {
+        "ProductDescription": [
+          {
+            "event": "nonGiftProductChange",
+            "fieldPath": "Description",
+            "indexed": true
+          }
+        ],
+        "Price": [
+          {
+            "event": "nonGiftProductChange",
+            "indexed": true
+          }
+        ],
+        "Quantity": [
+          {
+            "event": "nonGiftProductChange",
+            "indexed": true,
+            "baseDefault": 1
+          }
+        ],
+        "ucinn_ascendv2__Total__c": [
+          {
+            "event": "nonGiftProductChange",
+            "chain": true,
+            "indexed": true
+          },
+          {
+            "event": "nonGiftPriceChange",
+            "indexed": true,
+            "chain": true,
+            "extraData": [
+              "transactionRecords.AssetPaymentInformation"
+            ]
+          },
+          {
+            "event": "nonGiftQuantityChange",
+            "indexed": true,
+            "chain": true,
+            "extraData": [
+              "transactionRecords.AssetPaymentInformation"
+            ]
+          }
+        ]
+      }
+    },
+    "componentHandledEvents": [
+      {
+        "event": "paymentAmountChange",
+        "priority": 1,
+        "extraData": [
+          "parentRecord.AssetInformation",
+          "parentRecord.DesignationDetailInformation",
+          "transactionRecords.DesignationPaymentInformation",
+          "transactionRecords.AssetPaymentInformation"
+        ]
+      },
+      {
+        "event": "stockPaymentAmountChange",
+        "priority": 2,
+        "extraData": [
+          "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+          "parentRecord.AssetInformation",
+          "parentRecord.DesignationDetailInformation",
+          "transactionRecords.DesignationPaymentInformation",
+          "transactionRecords.AssetPaymentInformation"
+        ]
+      }
+    ]
+  },
+  "LevelBenefitInformation": [
+    {
+      "event": "membershipLevelChange",
+      "priority": 1,
+      "extraData": [
+        "transactionRecords.LevelBenefitInformation",
+        "sectionNameToFieldNameMap.LevelBenefitInformation"
+      ]
+    }
+  ],
+  "HardAndSoftCreditInformation": [
+    {
+      "event": "donorChange",
+      "extraData": [
+        "transactionType",
+        "transactionRecords.DesignationPaymentInformation",
+        "transactionRecords.DonorInformation.Id",
+        "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+        "transactionRecords.TransactionInformation.Opportunity",
+        "transactionRecords.DesignationDetailInformation",
+        "transactionRecords.DesignationDetailPOSInformation",
+        "transactionRecords.HardAndSoftCreditInformation",
+        "transactionRecordsBeforeEvent.DesignationDetailInformation",
+        "transactionRecordsBeforeEvent.DesignationDetailPOSInformation"
+      ]
+    },
+    {
+      "event": "assetNetPriceChange",
+      "extraData": [
+        "transactionType",
+        "isContactDonor",
+        "transactionRecords.DonorInformation.Id",
+        "transactionRecords.DesignationDetailPOSInformation",
+        "transactionRecordsBeforeEvent.DesignationDetailPOSInformation",
+        "transactionRecords.HardAndSoftCreditInformation"
+      ]
+    },
+    {
+      "event": "assetDiscountChange",
+      "extraData": [
+        "transactionType",
+        "isContactDonor",
+        "transactionRecords.DonorInformation.Id",
+        "transactionRecords.DesignationDetailPOSInformation",
+        "transactionRecordsBeforeEvent.DesignationDetailPOSInformation",
+        "transactionRecords.HardAndSoftCreditInformation"
+      ]
+    },
+    {
+      "event": "assetPOSDelete",
+      "extraData": [
+        "transactionType",
+        "isContactDonor",
+        "transactionRecords.DonorInformation.Id",
+        "transactionRecords.DesignationDetailPOSInformation",
+        "transactionRecordsBeforeEvent.DesignationDetailPOSInformation",
+        "transactionRecords.HardAndSoftCreditInformation"
+      ]
+    },
+    {
+      "event": "assetDiscountPercentageChange",
+      "extraData": [
+        "transactionType",
+        "isContactDonor",
+        "transactionRecords.DonorInformation.Id",
+        "transactionRecords.DesignationDetailPOSInformation",
+        "transactionRecordsBeforeEvent.DesignationDetailPOSInformation",
+        "transactionRecords.HardAndSoftCreditInformation"
+      ]
+    },
+    {
+      "event": "assetQuantityChange",
+      "extraData": [
+        "transactionType",
+        "isContactDonor",
+        "transactionRecords.DonorInformation.Id",
+        "transactionRecords.DesignationDetailPOSInformation",
+        "transactionRecordsBeforeEvent.DesignationDetailPOSInformation",
+        "transactionRecords.HardAndSoftCreditInformation"
+      ]
+    },
+    {
+      "event": "membershipLevelChange",
+      "extraData": [
+        "transactionType",
+        "transactionRecords.DesignationDetailInformation",
+        "transactionRecords.DonorInformation.Id"
+      ]
+    },
+    {
+      "event": "designationDetailNonGiftAmountChange",
+      "extraData": [
+        "transactionRecords.DesignationDetailInformation",
+        "transactionType",
+        "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+        "transactionRecords.HardAndSoftCreditInformation",
+        "transactionRecords.TransactionInformation.Opportunity",
+        "transactionRecords.DonorInformation.Id",
+        "isContactDonor",
+        "transactionRecordsBeforeEvent.DesignationDetailInformation"
+      ]
+    },
+    {
+      "event": "paymentAmountChange",
+      "priority": 1,
+      "extraData": [
+        "transactionType",
+        "transactionRecords.DesignationPaymentInformation",
+        "transactionRecords.DonorInformation.Id",
+        "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+        "transactionRecords.TransactionInformation.Opportunity",
+        "transactionRecords.DesignationDetailInformation",
+        "transactionRecords.HardAndSoftCreditInformation",
+        "transactionRecordsBeforeEvent.DesignationDetailInformation"
+      ]
+    },
+    {
+      "event": "stockPaymentAmountChange",
+      "extraData": [
+        "transactionType",
+        "transactionRecords.DesignationPaymentInformation",
+        "transactionRecords.DonorInformation.Id",
+        "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+        "transactionRecords.TransactionInformation.Opportunity",
+        "transactionRecords.DesignationDetailInformation",
+        "transactionRecords.HardAndSoftCreditInformation",
+        "transactionRecordsBeforeEvent.DesignationDetailInformation"
+      ]
+    },
+    {
+      "event": "nonGiftAmountChange",
+      "extraData": [
+        "transactionType",
+        "transactionRecords.DesignationPaymentInformation",
+        "transactionRecords.DonorInformation.Id",
+        "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+        "transactionRecords.TransactionInformation.Opportunity",
+        "transactionRecords.DesignationDetailInformation",
+        "transactionRecords.HardAndSoftCreditInformation",
+        "transactionRecordsBeforeEvent.DesignationDetailInformation",
+        "transactionRecordsBeforeEvent.DesignationPaymentInformation"
+      ]
+    },
+    {
+      "event": "opportunityAmountChange",
+      "priority": 1,
+      "extraData": [
+        "transactionType",
+        "transactionRecords.TransactionInformation.Opportunity",
+        "transactionRecords.DesignationDetailInformation",
+        "transactionRecords.DonorInformation.Id",
+        "transactionRecords.HardAndSoftCreditInformation",
+        "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+        "transactionRecordsBeforeEvent.DesignationDetailInformation"
+      ]
+    },
+    {
+      "event": "amountChange",
+      "priority": 1,
+      "extraData": [
+        "transactionType",
+        "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+        "transactionRecords.TransactionInformation.Opportunity",
+        "transactionRecords.DesignationDetailInformation",
+        "transactionRecords.DonorInformation.Id",
+        "transactionRecords.HardAndSoftCreditInformation",
+        "transactionRecordsBeforeEvent.DesignationDetailInformation"
+      ]
+    },
+    {
+      "event": "designationDetailPOSAmountChange",
+      "extraData": [
+        "transactionType",
+        "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+        "transactionRecords.TransactionInformation.Opportunity",
+        "transactionRecords.DesignationDetailPOSInformation",
+        "transactionRecords.DonorInformation.Id",
+        "transactionRecords.HardAndSoftCreditInformation",
+        "transactionRecordsBeforeEvent.DesignationDetailPOSInformation"
+      ]
+    },
+    {
+      "event": "designationChange",
+      "priority": 1,
+      "extraData": [
+        "transactionType",
+        "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+        "transactionRecords.TransactionInformation.Opportunity",
+        "transactionRecords.DesignationDetailInformation",
+        "transactionRecords.DonorInformation.Id",
+        "transactionRecords.HardAndSoftCreditInformation",
+        "transactionRecordsBeforeEvent.DesignationDetailInformation",
+        "transactionRecordsBeforeEvent.DesignationDetailPOSInformation",
+        "transactionRecords.DesignationDetailPOSInformation"
+      ]
+    },
+    {
+      "event": "designationDetailFaceValueChange",
+      "priority": 1,
+      "extraData": [
+        "transactionType",
+        "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+        "transactionRecords.TransactionInformation.Opportunity",
+        "transactionRecords.DesignationDetailInformation",
+        "transactionRecords.DonorInformation.Id",
+        "transactionRecords.HardAndSoftCreditInformation",
+        "transactionRecordsBeforeEvent.DesignationDetailInformation"
+      ]
+    },
+    {
+      "event": "faceValueAmountChange",
+      "priority": 1,
+      "extraData": [
+        "transactionType",
+        "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+        "transactionRecords.TransactionInformation.Opportunity",
+        "transactionRecords.DesignationDetailInformation",
+        "transactionRecords.DonorInformation.Id",
+        "transactionRecords.HardAndSoftCreditInformation",
+        "transactionRecordsBeforeEvent.DesignationDetailInformation"
+      ]
+    },
+    {
+      "event": "designationDetailDelete",
+      "priority": 1,
+      "extraData": [
+        "transactionType",
+        "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+        "transactionRecords.TransactionInformation.Opportunity",
+        "transactionRecords.DesignationDetailInformation",
+        "transactionRecords.DonorInformation.Id",
+        "transactionRecords.HardAndSoftCreditInformation",
+        "transactionRecordsBeforeEvent.DesignationDetailInformation"
+      ]
+    },
+    {
+      "event": "designationDetailPOSDelete",
+      "priority": 1,
+      "extraData": [
+        "transactionType",
+        "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+        "transactionRecords.TransactionInformation.Opportunity",
+        "transactionRecords.DesignationDetailPOSInformation",
+        "transactionRecords.DonorInformation.Id",
+        "transactionRecords.HardAndSoftCreditInformation",
+        "transactionRecordsBeforeEvent.DesignationDetailPOSInformation"
+      ]
+    },
+    {
+      "event": "hardAndSoftCreditCalculation",
+      "extraData": [
+        "transactionType",
+        "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+        "transactionRecords.TransactionInformation.Opportunity",
+        "transactionRecords.DesignationDetailInformation",
+        "transactionRecords.DonorInformation.Id",
+        "transactionRecords.HardAndSoftCreditInformation",
+        "transactionRecords.DesignationDetailPOSInformation"
+      ]
+    },
+    {
+      "event": "designationDetailCalculation",
+      "priority": 1,
+      "extraData": [
+        "transactionType",
+        "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+        "transactionRecords.TransactionInformation.Opportunity",
+        "transactionRecords.DesignationDetailInformation",
+        "transactionRecords.DonorInformation.Id",
+        "transactionRecords.HardAndSoftCreditInformation",
+        "transactionRecords.HardAndSoftCreditInformation",
+        "transactionRecordsBeforeEvent.DesignationDetailInformation",
+        "transactionRecordsBeforeEvent.DesignationPaymentInformation"
+      ]
+    }
+  ],
+  "HardAndSoftCreditPaymentInformation": [
+    {
+      "event": "donorChange",
+      "extraData": [
+        "transactionType",
+        "transactionRecords.DesignationPaymentInformation",
+        "transactionRecords.DonorInformation.Id",
+        "parentRecord.TransactionInformation.Opportunity",
+        "transactionRecords.HardAndSoftCreditPaymentInformation",
+        "transactionRecords.PayerInformation.Id",
+        "transactionRecordsBeforeEvent.DesignationPaymentInformation"
+      ]
+    },
+    {
+      "event": "assetNetPriceChange",
+      "extraData": [
+        "transactionType",
+        "isContactDonor",
+        "transactionRecords.DonorInformation.Id",
+        "transactionRecords.DesignationPaymentInformation",
+        "transactionRecordsBeforeEvent.DesignationPaymentInformation",
+        "transactionRecords.HardAndSoftCreditPaymentInformation",
+        "transactionRecords.DesignationDetailPOSInformation",
+        "transactionRecordsBeforeEvent.DesignationDetailPOSInformation",
+        "transactionRecords.HardAndSoftCreditPaymentInformation"
+      ]
+    },
+    {
+      "event": "assetDiscountChange",
+      "extraData": [
+        "transactionType",
+        "isContactDonor",
+        "transactionRecords.DonorInformation.Id",
+        "transactionRecords.DesignationPaymentInformation",
+        "transactionRecordsBeforeEvent.DesignationPaymentInformation",
+        "transactionRecords.HardAndSoftCreditPaymentInformation",
+        "transactionRecords.DesignationDetailPOSInformation",
+        "transactionRecordsBeforeEvent.DesignationDetailPOSInformation",
+        "transactionRecords.HardAndSoftCreditPaymentInformation"
+      ]
+    },
+    {
+      "event": "assetPOSDelete",
+      "extraData": [
+        "transactionType",
+        "isContactDonor",
+        "transactionRecords.DonorInformation.Id",
+        "transactionRecords.DesignationPaymentInformation",
+        "transactionRecordsBeforeEvent.DesignationPaymentInformation",
+        "transactionRecords.HardAndSoftCreditPaymentInformation",
+        "transactionRecords.DesignationDetailPOSInformation",
+        "transactionRecordsBeforeEvent.DesignationDetailPOSInformation",
+        "transactionRecords.HardAndSoftCreditPaymentInformation"
+      ]
+    },
+    {
+      "event": "assetDiscountPercentageChange",
+      "extraData": [
+        "transactionType",
+        "isContactDonor",
+        "transactionRecords.DonorInformation.Id",
+        "transactionRecords.DesignationPaymentInformation",
+        "transactionRecordsBeforeEvent.DesignationPaymentInformation",
+        "transactionRecords.HardAndSoftCreditPaymentInformation",
+        "transactionRecords.DesignationDetailPOSInformation",
+        "transactionRecordsBeforeEvent.DesignationDetailPOSInformation",
+        "transactionRecords.HardAndSoftCreditPaymentInformation"
+      ]
+    },
+    {
+      "event": "assetQuantityChange",
+      "extraData": [
+        "transactionType",
+        "isContactDonor",
+        "transactionRecords.DonorInformation.Id",
+        "transactionRecords.DesignationPaymentInformation",
+        "transactionRecordsBeforeEvent.DesignationPaymentInformation",
+        "transactionRecords.HardAndSoftCreditPaymentInformation",
+        "transactionRecords.DesignationDetailPOSInformation",
+        "transactionRecordsBeforeEvent.DesignationDetailPOSInformation"
+      ]
+    },
+    {
+      "event": "membershipLevelChange",
+      "extraData": [
+        "transactionType",
+        "transactionRecords.DesignationDetailInformation",
+        "transactionRecords.DonorInformation.Id",
+        "transactionRecords.HardAndSoftCreditInformation"
+      ]
+    },
+    {
+      "event": "paymentAmountChange",
+      "extraData": [
+        "transactionType",
+        "transactionRecords.DesignationPaymentInformation",
+        "transactionRecords.DonorInformation.Id",
+        "parentRecord.TransactionInformation.Opportunity",
+        "transactionRecords.HardAndSoftCreditPaymentInformation",
+        "transactionRecords.PayerInformation.Id",
+        "transactionRecordsBeforeEvent.DesignationPaymentInformation"
+      ]
+    },
+    {
+      "event": "stockPaymentAmountChange",
+      "extraData": [
+        "transactionType",
+        "transactionRecords.DesignationPaymentInformation",
+        "transactionRecords.DonorInformation.Id",
+        "parentRecord.TransactionInformation.Opportunity",
+        "transactionRecords.HardAndSoftCreditPaymentInformation",
+        "transactionRecords.PayerInformation.Id",
+        "transactionRecordsBeforeEvent.DesignationPaymentInformation"
+      ]
+    },
+    {
+      "event": "nonGiftAmountChange",
+      "extraData": [
+        "transactionType",
+        "transactionRecords.DesignationPaymentInformation",
+        "transactionRecords.DonorInformation.Id",
+        "parentRecord.TransactionInformation.Opportunity",
+        "transactionRecords.PayerInformation.Id",
+        "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+        "transactionRecordsBeforeEvent.DesignationPaymentInformation",
+        "transactionRecords.HardAndSoftCreditPaymentInformation"
+      ]
+    },
+    {
+      "event": "installmentAmountToPayChange",
+      "extraData": [
+        "transactionType",
+        "transactionRecords.DesignationPaymentInformation",
+        "transactionRecords.DonorInformation.Id",
+        "parentRecord.TransactionInformation.Opportunity",
+        "transactionRecords.PayerInformation.Id",
+        "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+        "transactionRecordsBeforeEvent.DesignationPaymentInformation",
+        "transactionRecords.HardAndSoftCreditPaymentInformation",
+        "isCreation"
+      ]
+    },
+    {
+      "event": "paymentInformationAmountChange",
+      "extraData": [
+        "transactionRecords.DesignationPaymentInformation",
+        "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+        "isToPledgePaymentAdjustment",
+        "transactionType",
+        "transactionRecords.DonorInformation.Id",
+        "transactionRecords.PayerInformation.Id",
+        "transactionRecords.HardAndSoftCreditPaymentInformation",
+        "parentRecord.TransactionInformation.Opportunity"
+      ]
+    },
+    {
+      "event": "paymentInformationNonGiftAmountChange",
+      "extraData": [
+        "transactionRecords.DesignationPaymentInformation",
+        "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+        "isToPledgePaymentAdjustment",
+        "transactionType",
+        "transactionRecords.DonorInformation.Id",
+        "transactionRecords.PayerInformation.Id",
+        "transactionRecords.HardAndSoftCreditPaymentInformation",
+        "parentRecord.TransactionInformation.Opportunity"
+      ]
+    },
+    {
+      "event": "designationPaymentDelete",
+      "extraData": [
+        "transactionRecords.DesignationPaymentInformation",
+        "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+        "isToPledgePaymentAdjustment",
+        "transactionType",
+        "transactionRecords.DonorInformation.Id",
+        "transactionRecords.PayerInformation.Id",
+        "transactionRecords.HardAndSoftCreditPaymentInformation"
+      ]
+    },
+    {
+      "event": "designationPaymentDesignationChange",
+      "extraData": [
+        "transactionRecords.DesignationPaymentInformation",
+        "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+        "isToPledgePaymentAdjustment",
+        "transactionType",
+        "transactionRecords.DonorInformation.Id",
+        "transactionRecords.PayerInformation.Id",
+        "transactionRecords.HardAndSoftCreditPaymentInformation",
+        "parentRecord.TransactionInformation.Opportunity"
+      ]
+    },
+    {
+      "event": "hardAndSoftCreditCalculation",
+      "extraData": [
+        "transactionType",
+        "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+        "transactionRecords.TransactionInformation.Opportunity",
+        "transactionRecords.DesignationPaymentInformation",
+        "transactionRecords.DonorInformation.Id",
+        "transactionRecords.HardAndSoftCreditInformation",
+        "transactionRecords.HardAndSoftCreditPaymentInformation",
+        "parentRecord.TransactionInformation.Opportunity",
+        "transactionRecords.PayerInformation.Id"
+      ]
+    }
+  ],
+  "AssetPOSPaymentInformation": {
+    "fieldHandledEvents": {
+      "Asset": {
+        "ucinn_ascendv2__Point_of_Sale_Product__c": [
+          {
+            "event": "criteriaChange",
+            "chainOnChange": true,
+            "indexed": true,
+            "extraData": [
+              "transactionRecords.AssetPOSPaymentInformation"
+            ]
+          }
+        ],
+        "ucinn_ascendv2__Product_Picture__c": [
+          {
+            "event": "productChange",
+            "fieldPath": "ucinn_ascendv2__Picture__c",
+            "indexed": true,
+            "priority": 0
+          }
+        ],
+        "ProductFamily": [
+          {
+            "event": "productChange",
+            "fieldPath": "Family",
+            "indexed": true,
+            "priority": 0
+          }
+        ],
+        "ProductDescription": [
+          {
+            "event": "productChange",
+            "fieldPath": "Description",
+            "indexed": true,
+            "priority": 0
+          }
+        ],
+        "Price": [
+          {
+            "event": "productChange",
+            "indexed": true,
+            "priority": 0
+          }
+        ],
+        "ucinn_ascendv2__Net_Price__c": [
+          {
+            "event": "productChange",
+            "indexed": true,
+            "priority": 0
+          },
+          {
+            "event": "assetDiscountChange",
+            "indexed": true,
+            "extraData": [
+              "transactionRecords.AssetPOSPaymentInformation"
+            ]
+          },
+          {
+            "event": "assetDiscountPercentageChange",
+            "indexed": true,
+            "extraData": [
+              "transactionRecords.AssetPOSPaymentInformation"
+            ]
+          }
+        ],
+        "ucinn_ascendv2__Total__c": [
+          {
+            "event": "productChange",
+            "indexed": true,
+            "priority": 0
+          },
+          {
+            "event": "assetNetPriceChange",
+            "priority": 0,
+            "indexed": true,
+            "extraData": [
+              "transactionRecords.AssetPOSPaymentInformation"
+            ]
+          },
+          {
+            "event": "assetDiscountChange",
+            "priority": 0,
+            "indexed": true,
+            "extraData": [
+              "transactionRecords.AssetPOSPaymentInformation"
+            ]
+          },
+          {
+            "event": "assetDiscountPercentageChange",
+            "priority": 0,
+            "indexed": true,
+            "extraData": [
+              "transactionRecords.AssetPOSPaymentInformation"
+            ]
+          },
+          {
+            "event": "assetQuantityChange",
+            "priority": 0,
+            "indexed": true,
+            "extraData": [
+              "transactionRecords.AssetPOSPaymentInformation"
+            ]
+          }
+        ],
+        "ucinn_ascendv2__Discount__c": [
+          {
+            "event": "productChange",
+            "indexed": true,
+            "baseDefault": "0.00",
+            "priority": 0
+          },
+          {
+            "event": "assetNetPriceChange",
+            "priority": 0,
+            "indexed": true,
+            "extraData": [
+              "transactionRecords.AssetPOSPaymentInformation"
+            ]
+          },
+          {
+            "event": "assetDiscountPercentageChange",
+            "priority": 0,
+            "indexed": true,
+            "extraData": [
+              "transactionRecords.AssetPOSPaymentInformation"
+            ]
+          }
+        ],
+        "ucinn_ascendv2__Discount_Percentage__c": [
+          {
+            "event": "productChange",
+            "indexed": true,
+            "baseDefault": "0.00",
+            "priority": 0
+          },
+          {
+            "event": "assetNetPriceChange",
+            "priority": 0,
+            "indexed": true,
+            "extraData": [
+              "transactionRecords.AssetPOSPaymentInformation"
+            ]
+          },
+          {
+            "event": "assetDiscountChange",
+            "priority": 0,
+            "indexed": true,
+            "extraData": [
+              "transactionRecords.AssetPOSPaymentInformation"
+            ]
+          }
+        ],
+        "Quantity": [
+          {
+            "event": "productChange",
+            "indexed": true,
+            "baseDefault": 1,
+            "priority": 0
+          }
+        ],
+        "ucinn_ascendv2__Recipient__c": [
+          {
+            "event": "productChange",
+            "indexed": true,
+            "attributePath": "transactionRecords.DonorInformation.Id",
+            "priority": 0
+          }
+        ],
+        "ucinn_ascendv2__Size__c": [
+          {
+            "event": "productChange",
+            "indexed": true,
+            "fieldPath": "ucinn_ascendv2__Size__c",
+            "priority": 1
+          }
+        ],
+        "ucinn_ascendv2__Color__c": [
+          {
+            "event": "productChange",
+            "indexed": true,
+            "fieldPath": "ucinn_ascendv2__Color__c",
+            "priority": 1
+          }
+        ],
+        "ucinn_ascendv2__Material__c": [
+          {
+            "event": "productChange",
+            "indexed": true,
+            "fieldPath": "ucinn_ascendv2__Material__c",
+            "priority": 1
+          }
+        ]
+      }
+    },
+    "componentHandledEvents": [
+      {
+        "event": "paymentAmountChange",
+        "extraData": [
+          "parentRecord.AssetPOSInformation",
+          "parentRecord.PaymentInformation",
+          "parentRecord.TransactionInformation.Opportunity.Amount",
+          "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.ucinn_ascendv2__Payment_Group_ID__c"
+        ]
+      },
+      {
+        "event": "stockPaymentAmountChange",
+        "extraData": [
+          "parentRecord.AssetPOSInformation",
+          "parentRecord.PaymentInformation",
+          "parentRecord.TransactionInformation.Opportunity.Amount",
+          "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+          "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.ucinn_ascendv2__Payment_Group_ID__c"
+        ]
+      }
+    ]
+  },
+  "DesignationDetailPaymentInformation": {
+    "fieldHandledEvents": {
+      "ucinn_ascendv2__Designation_Detail__c": {
+        "ucinn_ascendv2__Expiration_Date__c": [
+          {
+            "event": "paymentInformationAmountChange",
+            "priority": 2,
+            "extraData": [
+              "transactionRecords.DesignationDetailPaymentInformation",
+              "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.ucinn_ascendv2__Previous_Expiration_Date__c",
+              "transactionType"
+            ]
+          }
+        ],
+        "ucinn_ascendv2__Original_Expiration_Date__c": [
+          {
+            "event": "paymentInformationAmountChange",
+            "priority": 1,
+            "extraData": [
+              "transactionRecords.DesignationDetailPaymentInformation",
+              "transactionType"
+            ]
+          }
+        ]
+      }
+    },
+    "componentHandledEvents": [
+      {
+        "event": "paymentAmountChange",
+        "priority": 1,
+        "extraData": [
+          "parentRecordId",
+          "transactionType"
+        ]
+      },
+      {
+        "event": "stockPaymentAmountChange",
+        "priority": 1,
+        "extraData": [
+          "parentRecordId",
+          "transactionType",
+          "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c"
+        ]
+      }
+    ]
+  },
+  "DesignationDetailPOSInformation": [
+    {
+      "event": "productChange",
+      "priority": 1,
+      "extraData": [
+        "transactionRecords.AssetPOSInformation",
+        "transactionRecords.DesignationDetailPOSInformation"
+      ]
+    },
+    {
+      "event": "assetPOSDelete",
+      "priority": 0,
+      "extraData": [
+        "transactionRecords.AssetPOSInformation",
+        "transactionRecords.DesignationDetailPOSInformation"
+      ]
+    },
+    {
+      "event": "assetNetPriceChange",
+      "priority": 1,
+      "extraData": [
+        "transactionRecords.AssetPOSInformation",
+        "transactionRecords.DesignationDetailPOSInformation"
+      ]
+    },
+    {
+      "event": "assetDiscountChange",
+      "priority": 1,
+      "extraData": [
+        "transactionRecords.AssetPOSInformation",
+        "transactionRecords.DesignationDetailPOSInformation"
+      ]
+    },
+    {
+      "event": "assetDiscountPercentageChange",
+      "priority": 1,
+      "extraData": [
+        "transactionRecords.AssetPOSInformation",
+        "transactionRecords.DesignationDetailPOSInformation"
+      ]
+    },
+    {
+      "event": "assetQuantityChange",
+      "priority": 1,
+      "extraData": [
+        "transactionRecords.AssetPOSInformation",
+        "transactionRecords.DesignationDetailPOSInformation"
+      ]
+    }
+  ],
+  "DesignationPaymentInformation": {
+    "fieldHandledEvents": {
+      "ucinn_ascendv2__Payment__c": {
+        "ucinn_ascendv2__Tender_Type_for_Gifts__c": [
+          {
+            "event": "tenderTypeForGiftChange",
+            "attributePath": "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.ucinn_ascendv2__Tender_Type_for_Gifts__c"
+          }
+        ],
+        "ucinn_ascendv2__Tender_Type_for_Pledges__c": [
+          {
+            "event": "tenderTypeForPledgeChange",
+            "attributePath": "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.ucinn_ascendv2__Tender_Type_for_Pledges__c"
+          }
+        ],
+        "custom__Stock_Percentage__c": [
+          {
+            "event": "paymentInformationAmountChange",
+            "priority": 1,
+            "indexed": true,
+            "extraData": [
+              "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+              "transactionRecords.TransactionInformation.PaymentSummary",
+              "transactionRecords.DesignationPaymentInformation"
+            ]
+          }
+        ],
+        "ucinn_ascendv2__G_L_Account__c": [
+          {
+            "event": "designationPaymentDesignationChange",
+            "fieldPath": "ucinn_ascendv2__G_L_Account__c",
+            "indexed": true
+          }
+        ],          
+        "UR_Deposit_Date__c": [
+          {
+            "event": "depositDateChange",
+            "attributePath": "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_Deposit_Date__c"
+          }
+        ],          
+        "UR_Financial_Date__c": [
+          {
+            "event": "financialDateChange",
+            "attributePath": "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_Financial_Date__c"
+          }
+        ],          
+        "UR_Source__c": [
+          {
+            "event": "sourceChange",
+            "attributePath": "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_Source__c"
+          }
+        ],          
+        "UR_Hold_Receipt_For_Review__c": [
+          {
+            "event": "holdReceiptChange",
+            "attributePath": "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_Hold_Receipt_For_Review__c"
+          }
+        ],          
+        "UR_Annual_Receipt_Only__c": [
+          {
+            "event": "annualReceiptChange",
+            "attributePath": "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_Annual_Receipt_Only__c"
+          }
+        ],          
+        "UR_Giving_Form__c": [
+          {
+            "event": "givingFormChange",
+            "attributePath": "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_Giving_Form__c"
+          }
+        ],          
+        "UR_Annual_Fund__c": [
+          {
+            "event": "annualFundChange",
+            "attributePath": "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_Annual_Fund__c"
+          }
+        ],          
+        "UR_Annual_Giving_Exception__c": [
+          {
+            "event": "annualGivingExceptionChange",
+            "attributePath": "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_Annual_Giving_Exception__c"
+          }
+        ],          
+        "UR_Approved_by_Leadership__c": [
+          {
+            "event": "approvedByLeadershipChange",
+            "attributePath": "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_Approved_by_Leadership__c"
+          }
+        ],          
+        "UR_Life_Income_Beneficiary_Text__c": [
+          {
+            "event": "libTextChange",
+            "attributePath": "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_Life_Income_Beneficiary_Text__c"
+          }
+        ],          
+        "UR_Life_Income_Beneficiary__c": [
+          {
+            "event": "libChange",
+            "attributePath": "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_Life_Income_Beneficiary__c"
+          }
+        ],          
+        "UR_Life_Income_Beneficiary_2_Text__c": [
+          {
+            "event": "libTextChangeB",
+            "attributePath": "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_Life_Income_Beneficiary_2_Text__c"
+          }
+        ],          
+        "UR_Life_Income_Beneficiary_2__c": [
+          {
+            "event": "libChangeB",
+            "attributePath": "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_Life_Income_Beneficiary_2__c"
+          }
+        ],          
+        "UR_Life_Income_Beneficiary_Comments__c": [
+          {
+            "event": "libCommentsChange",
+            "attributePath": "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_Life_Income_Beneficiary_Comments__c"
+          }
+        ],          
+        "UR_NPV__c": [
+          {
+            "event": "npvChange",
+            "attributePath": "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_NPV__c"
+          }
+        ],          
+        "UR_Gift_In_Kind_Type__c": [
+          {
+            "event": "gikTypeChange",
+            "attributePath": "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_Gift_In_Kind_Type__c"
+          }
+        ],          
+        "UR_Gift_In_Kind_Description__c": [
+          {
+            "event": "gikDescChange",
+            "attributePath": "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_Gift_In_Kind_Description__c"
+          }
+        ],          
+        "UR_Liquidated_to_Cash__c": [
+          {
+            "event": "liquidatedToCashChange",
+            "attributePath": "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_Liquidated_to_Cash__c"
+          }
+        ],          
+        "UR_Insurance_Vendor__c": [
+          {
+            "event": "insuranceVendorChange",
+            "attributePath": "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_Insurance_Vendor__c"
+          }
+        ],          
+        "UR_Policy_Date__c": [
+          {
+            "event": "policyDateChange",
+            "attributePath": "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_Policy_Date__c"
+          }
+        ],          
+        "UR_Policy_Type__c": [
+          {
+            "event": "policyTypeChange",
+            "attributePath": "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_Policy_Type__c"
+          }
+        ],
+        "ucinn_ascendv2__Non_Gift_Amount__c": [
+          {
+            "event": "nonGiftTotalChange",
+            "chain": true,
+            "indexed": true,
+            "extraData": [
+              "transactionRecords.AssetPaymentInformation"
+            ]
+          },
+          {
+            "event": "paymentAmountChange",
+            "priority": 2,
+            "extraData": [
+              "transactionRecords.AssetPaymentInformation",
+              "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+              "transactionType",
+              "nonGiftItemsEnabled",
+              "transactionRecords.DesignationPaymentInformation"
+            ]
+          },
+          {
+            "event": "stockPaymentAmountChange",
+            "priority": 3,
+            "extraData": [
+              "transactionRecords.AssetPaymentInformation",
+              "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+              "transactionType",
+              "nonGiftItemsEnabled",
+              "transactionRecords.DesignationPaymentInformation"
+            ]
+          },
+          {
+            "event": "assetNonGiftPaymentDelete",
+            "chain": true,
+            "indexed": true,
+            "priority": 0,
+            "extraData": [
+              "transactionRecords.AssetPaymentInformation",
+              "transactionRecords.DesignationPaymentInformation"
+            ]
+          }
+        ],
+        "ucinn_ascendv2__Payment_Amount__c": [
+          {
+            "event": "designationPaymentStockPercentChange",
+            "priority": 0,
+            "indexed": true,
+            "chain": true,
+            "extraData": [
+              "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+              "transactionRecords.TransactionInformation.PaymentSummary",
+              "transactionRecords.DesignationPaymentInformation"
+            ]
+          },
+          {
+            "event": "paymentInformationNonGiftAmountChange",
+            "priority": 0,
+            "indexed": true,
+            "extraData": [
+              "transactionRecords.DesignationPaymentInformation",
+              "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+              "isEdit",
+              "transactionType",
+              "loadingReviewTransaction"
+            ]
+          }
+        ],
+        "custom__Gift_Amount__c": [
+          {
+            "event": "paymentInformationAmountChange",
+            "fireOnPrepopulation": true,
+            "indexed": true,
+            "extraData": [
+              "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+              "transactionRecords.TransactionInformation.PaymentSummary",
+              "transactionRecords.DesignationDetailInformation",
+              "transactionRecords.DesignationPaymentInformation"
+            ]
+          },
+          {
+            "event": "paymentInformationNonGiftAmountChange",
+            "fireOnPrepopulation": true,
+            "indexed": true,
+            "extraData": [
+              "transactionType",
+              "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+              "transactionRecords.DesignationDetailInformation",
+              "transactionRecords.DesignationPaymentInformation"
+            ]
+          },
+          {
+            "event": "paymentAmountChange",
+            "extraData": [
+              "parentRecordId",
+              "transactionType",
+              "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+              "parentRecord.DesignationDetailInformation",
+              "transactionRecords.DesignationPaymentInformation",
+              "loadingReviewTransaction"
+            ]
+          },
+          {
+            "event": "stockPaymentAmountChange",
+            "extraData": [
+              "parentRecordId",
+              "transactionType",
+              "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+              "parentRecord.DesignationDetailInformation",
+              "transactionRecords.DesignationPaymentInformation",
+              "loadingReviewTransaction"
+            ]
+          },
+          {
+            "event": "nonGiftAmountChange",
+            "extraData": [
+              "parentRecordId",
+              "transactionRecords.DesignationPaymentInformation",
+              "transactionType",
+              "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c"
+            ]
+          },
+          {
+            "event": "designationDetailDelete",
+            "extraData": [
+              "transactionRecords.DesignationDetailInformation",
+              "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c"
+            ]
+          },
+          {
+            "event": "nonGiftTotalChange",
+            "chain": true,
+            "indexed": true,
+            "extraData": [
+              "transactionRecords.AssetPaymentInformation",
+              "transactionRecords.DesignationDetailInformation",
+              "transactionRecords.DesignationPaymentInformation",
+              "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c"
+            ]
+          },
+          {
+            "event": "assetNonGiftPaymentDelete",
+            "chain": true,
+            "indexed": true,
+            "extraData": [
+              "transactionRecords.AssetPaymentInformation",
+              "transactionRecords.DesignationPaymentInformation"
+            ]
+          }
+        ]
+      }
+    },
+    "componentHandledEvents": [
+      {
+        "event": "installmentAmountToPayChange",
+        "priority": 0,
+        "extraData": [
+          "transactionRecords.InstallmentPaymentInformation",
+          "transactionRecords.DesignationPaymentInformation",
+          "isCreation",
+          "tenderTypeCategory",
+          "transactionRecords.TransactionInformation.PaymentSummary",
+          "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c"
+        ]
+      },
+      {
+        "event": "installmentPaymentCalculation",
+        "priority": 0,
+        "extraData": [
+          "parentRecordId",
+          "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+          "transactionType",
+          "transactionRecords.InstallmentPaymentInformation",
+          "isEdit",
+          "transactionRecords.DesignationPaymentInformation",
+          "allocatePaymentBy",
+          "parentRecord.AssetInformation"
+        ]
+      },
+      {
+        "event": "paymentAmountChange",
+        "priority": 0,
+        "extraData": [
+          "parentRecordId",
+          "transactionType",
+          "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+          "parentRecord.DesignationDetailInformation",
+          "loadingReviewTransaction",
+          "tenderTypeCategory",
+          "transactionRecords.TransactionInformation.PaymentSummary",
+          "isEdit"
+        ]
+      },
+      {
+        "event": "stockPaymentAmountChange",
+        "priority": 1,
+        "extraData": [
+          "parentRecordId",
+          "transactionType",
+          "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+          "parentRecord.DesignationDetailInformation",
+          "loadingReviewTransaction",
+          "tenderTypeCategory",
+          "transactionRecords.TransactionInformation.PaymentSummary"
+        ]
+      },
+      {
+        "event": "nonGiftAmountChange",
+        "priority": 0,
+        "extraData": [
+          "parentRecordId",
+          "transactionType",
+          "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+          "tenderTypeCategory",
+          "transactionRecords.TransactionInformation.PaymentSummary",
+          "isEdit"
+        ]
+      },
+      {
+        "event": "designationPaymentDesignationChange",
+        "priority": 0,
+        "extraData": [
+          "parentRecordId",
+          "transactionType",
+          "transactionRecords.DesignationDetailPaymentInformation",
+          "transactionRecords.DesignationPaymentInformation",
+          "isEdit",
+          "transactionRecordIdToEdit"
+        ]
+      },
+      {
+        "event": "productChange",
+        "priority": 1,
+        "extraData": [
+          "transactionRecords.AssetPOSPaymentInformation",
+          "transactionRecords.DesignationPaymentInformation",
+          "isEdit"
+        ]
+      },
+      {
+        "event": "assetPOSDelete",
+        "priority": 0,
+        "extraData": [
+          "transactionRecords.AssetPOSPaymentInformation",
+          "transactionRecords.DesignationPaymentInformation",
+          "isEdit"
+        ]
+      },
+      {
+        "event": "assetNetPriceChange",
+        "priority": 1,
+        "extraData": [
+          "transactionRecords.AssetPOSPaymentInformation",
+          "transactionRecords.DesignationPaymentInformation",
+          "isEdit"
+        ]
+      },
+      {
+        "event": "assetDiscountChange",
+        "priority": 1,
+        "extraData": [
+          "transactionRecords.AssetPOSPaymentInformation",
+          "transactionRecords.DesignationPaymentInformation",
+          "isEdit"
+        ]
+      },
+      {
+        "event": "assetDiscountPercentageChange",
+        "priority": 1,
+        "extraData": [
+          "transactionRecords.AssetPOSPaymentInformation",
+          "transactionRecords.DesignationPaymentInformation",
+          "isEdit"
+        ]
+      },
+      {
+        "event": "assetQuantityChange",
+        "priority": 1,
+        "extraData": [
+          "transactionRecords.AssetPOSPaymentInformation",
+          "transactionRecords.DesignationPaymentInformation",
+          "isEdit"
+        ]
+      }
+    ]
+  },
+  "InstallmentInformation": [
+    {
+      "event": "assetNetPriceChange",
+      "extraData": [
+        "transactionRecords.DesignationDetailPOSInformation",
+        "transactionRecords.DesignationDetailInformation",
+        "tenderTypeCategory",
+        "externalPaymentGatewayType",
+        "transactionType",
+        "enableForExternalPaymentGateway",
+        "transactionRecords.TransactionInformation.Opportunity"
+      ]
+    },
+    {
+      "event": "assetDiscountChange",
+      "extraData": [
+        "transactionRecords.DesignationDetailPOSInformation",
+        "transactionRecords.DesignationDetailInformation",
+        "tenderTypeCategory",
+        "externalPaymentGatewayType",
+        "transactionType",
+        "enableForExternalPaymentGateway",
+        "transactionRecords.TransactionInformation.Opportunity"
+      ]
+    },
+    {
+      "event": "assetPOSDelete",
+      "extraData": [
+        "transactionRecords.DesignationDetailPOSInformation",
+        "transactionRecords.DesignationDetailInformation",
+        "tenderTypeCategory",
+        "externalPaymentGatewayType",
+        "transactionType",
+        "enableForExternalPaymentGateway",
+        "transactionRecords.TransactionInformation.Opportunity"
+      ]
+    },
+    {
+      "event": "assetDiscountPercentageChange",
+      "extraData": [
+        "transactionRecords.DesignationDetailPOSInformation",
+        "transactionRecords.DesignationDetailInformation",
+        "tenderTypeCategory",
+        "externalPaymentGatewayType",
+        "transactionType",
+        "enableForExternalPaymentGateway",
+        "transactionRecords.TransactionInformation.Opportunity"
+      ]
+    },
+    {
+      "event": "assetQuantityChange",
+      "extraData": [
+        "transactionRecords.DesignationDetailPOSInformation",
+        "transactionRecords.DesignationDetailInformation",
+        "tenderTypeCategory",
+        "externalPaymentGatewayType",
+        "transactionType",
+        "enableForExternalPaymentGateway",
+        "transactionRecords.TransactionInformation.Opportunity"
+      ]
+    },
+    {
+      "event": "paymentFrequencyChange",
+      "extraData": [
+        "transactionRecords.DesignationDetailPOSInformation",
+        "transactionRecords.DesignationDetailInformation",
+        "tenderTypeCategory",
+        "externalPaymentGatewayType",
+        "transactionType",
+        "enableForExternalPaymentGateway",
+        "transactionRecords.TransactionInformation.Opportunity"
+      ]
+    },
+    {
+      "event": "numberOfPaymentsChange",
+      "extraData": [
+        "transactionRecords.DesignationDetailPOSInformation",
+        "transactionRecords.DesignationDetailInformation",
+        "tenderTypeCategory",
+        "externalPaymentGatewayType",
+        "transactionType",
+        "enableForExternalPaymentGateway",
+        "transactionRecords.TransactionInformation.Opportunity"
+      ]
+    },
+    {
+      "event": "productChange",
+      "priority": 2,
+      "extraData": [
+        "transactionRecords.DesignationDetailPOSInformation"
+      ]
+    },
+    {
+      "event": "installmentCalculation",
+      "extraData": [
+        "tenderTypeCategory",
+        "transactionType",
+        "enableForExternalPaymentGateway",
+        "externalPaymentGatewayType",
+        "transactionRecords.TransactionInformation.Opportunity",
+        "transactionRecords.DesignationDetailInformation",
+        "transactionRecords.DesignationDetailPOSInformation",
+        "transactionRecords.DesignationDetailPOSInformation"
+      ]
+    },
+    {
+      "event": "opportunityAmountChange",
+      "extraData": [
+        "tenderTypeCategory",
+        "externalPaymentGatewayType",
+        "transactionType",
+        "enableForExternalPaymentGateway",
+        "transactionRecords.TransactionInformation.Opportunity",
+        "transactionRecords.DesignationDetailInformation"
+      ]
+    },
+    {
+      "event": "designationChange",
+      "extraData": [
+        "transactionRecords.DesignationDetailInformation",
+        "tenderTypeCategory",
+        "externalPaymentGatewayType",
+        "transactionType",
+        "enableForExternalPaymentGateway",
+        "transactionRecords.TransactionInformation.Opportunity"
+      ]
+    },
+    {
+      "event": "amountChange",
+      "extraData": [
+        "transactionRecords.DesignationDetailInformation",
+        "tenderTypeCategory",
+        "externalPaymentGatewayType",
+        "transactionType",
+        "enableForExternalPaymentGateway",
+        "transactionRecords.TransactionInformation.Opportunity"
+      ]
+    },
+    {
+      "event": "designationDetailPOSAmountChange",
+      "extraData": [
+        "transactionRecords.DesignationDetailPOSInformation",
+        "tenderTypeCategory",
+        "externalPaymentGatewayType",
+        "transactionType",
+        "enableForExternalPaymentGateway",
+        "transactionRecords.TransactionInformation.Opportunity"
+      ]
+    },
+    {
+      "event": "designationDetailDelete",
+      "priority": 2,
+      "extraData": [
+        "transactionRecords.DesignationDetailInformation",
+        "transactionRecords.InstallmentInformation",
+        "tenderTypeCategory",
+        "externalPaymentGatewayType",
+        "transactionType",
+        "enableForExternalPaymentGateway",
+        "transactionRecords.TransactionInformation.Opportunity"
+      ]
+    },
+    {
+      "event": "designationDetailPOSDelete",
+      "priority": 2,
+      "extraData": [
+        "transactionRecords.DesignationDetailInformation",
+        "transactionRecords.InstallmentInformation",
+        "tenderTypeCategory",
+        "externalPaymentGatewayType",
+        "transactionType",
+        "enableForExternalPaymentGateway",
+        "transactionRecords.TransactionInformation.Opportunity"
+      ]
+    },
+    {
+      "event": "designationDetailCalculation",
+      "priority": 2,
+      "extraData": [
+        "transactionRecords.DesignationDetailInformation",
+        "tenderTypeCategory",
+        "externalPaymentGatewayType",
+        "transactionType",
+        "enableForExternalPaymentGateway",
+        "transactionRecords.TransactionInformation.Opportunity"
+      ]
+    },
+    {
+      "event": "installmentExpectedDateChange",
+      "extraData": [
+        "transactionRecords.TransactionInformation.Opportunity",
+        "transactionRecords.DesignationDetailInformation",
+        "transactionRecords.DesignationDetailPOSInformation",
+        "transactionRecords.InstallmentInformation",
+        "transactionType"
+      ]
+    }
+  ],
+  "InstallmentPaymentInformation": {
+    "componentHandledEvents": [
+      {
+        "event": "assetNetPriceChange",
+        "extraData": [
+          "parentRecordId",
+          "transactionRecords.DesignationPaymentInformation",
+          "transactionType",
+          "isEdit",
+          "transactionRecords.DesignationDetailPaymentInformation",
+          "transactionRecords.InstallmentPaymentInformation"
+        ]
+      },
+      {
+        "event": "productChange",
+        "extraData": [
+          "parentRecordId",
+          "transactionRecords.DesignationPaymentInformation",
+          "transactionType",
+          "isEdit",
+          "transactionRecords.DesignationDetailPaymentInformation",
+          "transactionRecords.InstallmentPaymentInformation"
+        ]
+      },
+      {
+        "event": "assetDiscountChange",
+        "extraData": [
+          "parentRecordId",
+          "transactionRecords.DesignationPaymentInformation",
+          "transactionType",
+          "isEdit",
+          "transactionRecords.DesignationDetailPaymentInformation",
+          "transactionRecords.InstallmentPaymentInformation"
+        ]
+      },
+      {
+        "event": "assetPOSDelete",
+        "extraData": [
+          "parentRecordId",
+          "transactionRecords.DesignationPaymentInformation",
+          "transactionType",
+          "isEdit",
+          "transactionRecords.DesignationDetailPaymentInformation",
+          "transactionRecords.InstallmentPaymentInformation"
+        ]
+      },
+      {
+        "event": "assetDiscountPercentageChange",
+        "extraData": [
+          "parentRecordId",
+          "transactionRecords.DesignationPaymentInformation",
+          "transactionType",
+          "isEdit",
+          "transactionRecords.DesignationDetailPaymentInformation",
+          "transactionRecords.InstallmentPaymentInformation"
+        ]
+      },
+      {
+        "event": "assetQuantityChange",
+        "extraData": [
+          "parentRecordId",
+          "transactionRecords.DesignationPaymentInformation",
+          "transactionType",
+          "isEdit",
+          "transactionRecords.DesignationDetailPaymentInformation",
+          "transactionRecords.InstallmentPaymentInformation"
+        ]
+      },
+      {
+        "event": "installmentPaymentCalculation",
+        "priority": 1,
+        "extraData": [
+          "parentRecordId",
+          "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+          "transactionType",
+          "transactionRecords.InstallmentPaymentInformation",
+          "isEdit",
+          "transactionRecords.DesignationPaymentInformation",
+          "allocatePaymentBy"
+        ]
+      },
+      {
+        "event": "paymentAmountChange",
+        "extraData": [
+          "parentRecordId",
+          "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+          "transactionType",
+          "transactionRecords.InstallmentPaymentInformation",
+          "isEdit",
+          "transactionRecords.DesignationPaymentInformation",
+          "allocatePaymentBy"
+        ]
+      },
+      {
+        "event": "stockPaymentAmountChange",
+        "extraData": [
+          "parentRecordId",
+          "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+          "transactionType",
+          "transactionRecords.InstallmentPaymentInformation",
+          "isEdit",
+          "transactionRecords.DesignationPaymentInformation",
+          "allocatePaymentBy"
+        ]
+      },
+      {
+        "event": "nonGiftAmountChange",
+        "extraData": [
+          "parentRecordId",
+          "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c",
+          "transactionType",
+          "transactionRecords.InstallmentPaymentInformation",
+          "isEdit",
+          "transactionRecords.DesignationPaymentInformation",
+          "allocatePaymentBy"
+        ]
+      },
+      {
+        "event": "designationPaymentDelete",
+        "extraData": [
+          "parentRecordId",
+          "transactionRecords.DesignationPaymentInformation",
+          "transactionType",
+          "isEdit",
+          "transactionRecords.DesignationDetailPaymentInformation",
+          "transactionRecords.InstallmentPaymentInformation"
+        ]
+      },
+      {
+        "event": "designationPaymentDesignationChange",
+        "extraData": [
+          "parentRecordId",
+          "transactionRecords.DesignationPaymentInformation",
+          "transactionType",
+          "isEdit",
+          "transactionRecords.DesignationDetailPaymentInformation",
+          "transactionRecords.InstallmentPaymentInformation",
+          "transactionRecordIdToEdit"
+        ]
+      },
+      {
+        "event": "paymentInformationAmountChange",
+        "extraData": [
+          "transactionRecords.DesignationPaymentInformation",
+          "transactionRecords.InstallmentPaymentInformation",
+          "isEdit",
+          "parentRecordId",
+          "isToPledgePaymentAdjustment"
+        ]
+      },
+      {
+        "event": "paymentInformationNonGiftAmountChange",
+        "extraData": [
+          "transactionRecords.DesignationPaymentInformation",
+          "transactionRecords.InstallmentPaymentInformation",
+          "isEdit",
+          "parentRecordId",
+          "isToPledgePaymentAdjustment"
+        ]
+      }
+    ]
+  },
+  "StockInformation": {
+    "componentHandledEvents": [
+      {
+        "event": "paymentAmountChange",
+        "indexed": true,
+        "extraData": [
+          "transactionRecords.StockInformation",
+          "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c"
+        ]
+      }
+    ],
+    "fieldHandledEvents": {
+      "ucinn_ascendv2__Stock__c": {
+        "ucinn_ascendv2__Payment_Amount__c": [
+          {
+            "event": "stockReceiveDateChange",
+            "indexed": true,
+            "chain": true,
+            "priority": 1,
+            "extraData": [
+              "transactionRecords.StockInformation"
+            ]
+          },
+          {
+            "event": "averageValueChange",
+            "indexed": true,
+            "priority": 0,
+            "chain": true,
+            "extraData": [
+              "transactionRecords.StockInformation"
+            ]
+          },
+          {
+            "event": "stockTickerChange",
+            "indexed": true,
+            "chain": true,
+            "priority": 1,
+            "extraData": [
+              "transactionRecords.StockInformation"
+            ]
+          },
+          {
+            "event": "numberOfSharesChange",
+            "indexed": true,
+            "chain": true,
+            "priority": 0,
+            "extraData": [
+              "transactionRecords.StockInformation"
+            ]
+          },
+          {
+            "event": "stockPercentageChange",
+            "indexed": true,
+            "priority": 0,
+            "extraData": [
+              "transactionRecords.StockInformation",
+              "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c"
+            ]
+          }
+        ],
+        "ucinn_ascendv2__Company_Name__c": [
+          {
+            "event": "stockTickerChange",
+            "indexed": true,
+            "priority": 0,
+            "extraData": [
+              "transactionRecords.StockInformation"
+            ]
+          }
+        ],
+        "custom__Research__c": [
+          {
+            "event": "stockTickerChange",
+            "indexed": true,
+            "priority": 0,
+            "extraData": [
+              "transactionRecords.StockInformation"
+            ]
+          }
+        ],
+        "custom__Stock_Percentage__c": [
+          {
+            "event": "stockPaymentAmountChange",
+            "priority": 1,
+            "extraData": [
+              "transactionRecords.StockInformation",
+              "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c"
+            ]
+          }
+        ],
+        "ucinn_ascendv2__Number_of_Shares__c": [
+          {
+            "event": "stockPaymentAmountChange",
+            "indexed": true,
+            "priority": 0,
+            "extraData": [
+              "transactionRecords.StockInformation"
+            ]
+          },
+          {
+            "event": "stockPercentageChange",
+            "indexed": true,
+            "priority": 1,
+            "extraData": [
+              "transactionRecords.StockInformation",
+              "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c"
+            ]
+          },
+          {
+            "event": "stockTickerChange",
+            "indexed": true,
+            "priority": 2,
+            "extraData": [
+              "transactionRecords.StockInformation"
+            ]
+          },
+          {
+            "event": "stockReceiveDateChange",
+            "indexed": true,
+            "priority": 3,
+            "extraData": [
+              "transactionRecords.StockInformation"
+            ]
+          }
+        ],
+        "ucinn_ascendv2__Low_Value_on_Date__c": [
+          {
+            "event": "stockReceiveDateChange",
+            "indexed": true,
+            "priority": 0,
+            "extraData": [
+              "transactionRecords.StockInformation"
+            ]
+          },
+          {
+            "event": "stockTickerChange",
+            "indexed": true,
+            "priority": 0,
+            "extraData": [
+              "transactionRecords.StockInformation"
+            ]
+          }
+        ],
+        "ucinn_ascendv2__High_Value_on_Date__c": [
+          {
+            "event": "stockReceiveDateChange",
+            "indexed": true,
+            "priority": 0,
+            "extraData": [
+              "transactionRecords.StockInformation"
+            ]
+          },
+          {
+            "event": "stockTickerChange",
+            "indexed": true,
+            "priority": 0,
+            "extraData": [
+              "transactionRecords.StockInformation"
+            ]
+          }
+        ],
+        "ucinn_ascendv2__Average_Value_on_Date__c": [
+          {
+            "event": "stockReceiveDateChange",
+            "indexed": true,
+            "priority": 0,
+            "extraData": [
+              "transactionRecords.StockInformation"
+            ]
+          },
+          {
+            "event": "stockTickerChange",
+            "indexed": true,
+            "priority": 0,
+            "extraData": [
+              "transactionRecords.StockInformation"
+            ]
+          },
+          {
+            "event": "highValueChange",
+            "indexed": true,
+            "priority": 0,
+            "chain": true,
+            "extraData": [
+              "transactionRecords.StockInformation"
+            ]
+          },
+          {
+            "event": "lowValueChange",
+            "indexed": true,
+            "priority": 0,
+            "chain": true,
+            "extraData": [
+              "transactionRecords.StockInformation"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "TributeInformation": {
+    "ucinn_ascendv2__Tribute__c": {
+      "ucinn_ascendv2__Contact_Text__c": [
+        {
+          "event": "tributeContactLookupChange",
+          "fieldPath": "Name",
+          "indexed": true,
+          "chain": true,
+          "priority": 0
+        }
+      ],
+      "ucinn_ascendv2__Tributee__c": [
+        {
+          "event": "tributeContactTextChange",
+          "extraData": [
+            "transactionRecords.TributeInformation"
+          ],
+          "indexed": true
+        },
+        {
+          "event": "tributeAccountTextChange",
+          "extraData": [
+            "transactionRecords.TributeInformation"
+          ],
+          "indexed": true
+        }
+      ],
+      "ucinn_ascendv2__Notify_Contact_Text__c": [
+        {
+          "event": "tributeNotifyContactLookupChange",
+          "fieldPath": "Name",
+          "indexed": true
+        }
+      ],
+      "ucinn_ascendv2__Notify_Address__c": [
+        {
+          "event": "tributeNotifyContactLookupChange",
+          "fieldPath": "Tribute_Address_Formula__c",
+          "indexed": true
+        }
+      ]
+    }
+  },
+  "TributePaymentInformation": {
+    "ucinn_ascendv2__Tribute__c": {
+      "ucinn_ascendv2__Contact_Text__c": [
+        {
+          "event": "tributePaymentContactLookupChange",
+          "fieldPath": "Name",
+          "indexed": true,
+          "chain": true,
+          "priority": 0
+        }
+      ],
+      "ucinn_ascendv2__Tributee__c": [
+        {
+          "event": "tributePaymentContactTextChange",
+          "extraData": [
+            "transactionRecords.TributePaymentInformation"
+          ],
+          "indexed": true
+        },
+        {
+          "event": "tributePaymentAccountTextChange",
+          "extraData": [
+            "transactionRecords.TributePaymentInformation"
+          ],
+          "indexed": true
+        }
+      ],
+      "ucinn_ascendv2__Notify_Contact_Text__c": [
+        {
+          "event": "tributePaymentNotifyContactLookupChange",
+          "fieldPath": "Name",
+          "indexed": true
+        }
+      ],
+      "ucinn_ascendv2__Notify_Address__c": [
+        {
+          "event": "tributePaymentNotifyContactLookupChange",
+          "fieldPath": "Tribute_Address_Formula__c",
+          "indexed": true
+        }
+      ]
+    }
+  }
+}

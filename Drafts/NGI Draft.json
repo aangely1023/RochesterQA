@@ -1,0 +1,314 @@
+[
+[
+{
+"fieldName": "ucinn_ascendv2__Designation__c"
+},
+{
+"fieldName": "ucinn_ascendv2__G_L_Account__c",
+"hidden": true
+},
+{
+"fieldName": "ucinn_ascendv2__Payment_Amount__c",
+"toolTip": "This is the amount of the payment that is allocated for this designation.",
+"customFieldParams": {
+"type": "number",
+"formatter": "currency",
+"eventOnBlur": true,
+"eventOnChange": false,
+"step": ".01"
+}
+},
+{
+"fieldName": "ucinn_ascendv2__Non_Gift_Amount__c",
+"toolTip": "This is the amount of the payment that is allocated to non-gift items for this designation.",
+"disabled": true,
+"customFieldParams": {
+"type": "number",
+"formatter": "currency",
+"eventOnBlur": true,
+"eventOnChange": false,
+"step": ".01"
+}
+},
+{
+"fieldName": "ucinn_ascendv2__Transaction_Type__c",
+"disabled": true,
+"criteria": [
+{
+"isEdit": true,
+"transactionType": "Recurring Gift Payment"
+}
+]
+},
+{
+"fieldName": "ucinn_ascendv2__Tender_Type_for_Gifts__c",
+"disabled": true,
+"criteria": [
+{
+"isEdit": true,
+"transactionType": "Recurring Gift Payment"
+}
+]
+},
+{
+"fieldName": "ucinn_ascendv2__Send_to_G_L__c",
+"disabled": true,
+"criteria": [
+{
+"isEdit": true,
+"transactionType": "Recurring Gift Payment"
+}
+]
+},
+{
+"fieldName": "ucinn_ascendv2__Designation_Detail__c",
+"disabled": true,
+"criteria": [
+{
+"isEdit": true,
+"transactionType": "Recurring Gift Payment"
+}
+]
+}
+],
+  [  
+    {
+      "fieldName": "UR_Financial_Date__c",
+      "criteria": [
+        {
+          "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_Financial_Date__c": "$notEqual(null)" 
+        },
+        {"isEdit": true},
+        {"isToPledgePaymentAdjustment": true}    
+    ]
+    },     
+    {
+      "fieldName": "UR_Deposit_Date__c",
+      "criteria": [
+        {
+          "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_Deposit_Date__c": "$notEqual(null)" 
+        },
+        {"isEdit": true},
+        {"isToPledgePaymentAdjustment": true}   
+    ]
+    }, 
+    {
+      "fieldName": "UR_Hold_Receipt_For_Review__c",
+      "criteria": [
+        {
+          "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_Hold_Receipt_For_Review__c": "$notEqual(null)"  
+        },
+        {"isEdit": true},
+        {"isToPledgePaymentAdjustment": true}   
+    ]
+    },     
+    {
+      "fieldName": "UR_Annual_Receipt_Only__c",
+      "criteria": [
+        {
+          "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_Annual_Receipt_Only__c": "$notEqual(null)" 
+        },
+        {"isEdit": true},
+        {"isToPledgePaymentAdjustment": true}   
+    ]
+    }
+  ],
+  [
+    {
+      "fieldName": "UR_Giving_Form__c",
+      "criteria": [
+        {
+          "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_Giving_Form__c": "$notEqual(null)" 
+        },
+        {"isEdit": true},
+        {"isToPledgePaymentAdjustment": true}   
+    ]
+    },     
+    {
+      "fieldName": "UR_Annual_Fund__c",
+      "criteria": [
+        {
+          "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_Annual_Fund__c": "$notEqual(null)" 
+        },
+        {"isEdit": true},
+        {"isToPledgePaymentAdjustment": true}   
+    ]
+    },     
+    {
+      "fieldName": "UR_Annual_Giving_Exception__c",
+      "criteria": [
+        {
+          "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_Annual_Giving_Exception__c": "$notEqual(null)" 
+        },
+        {"isEdit": true},
+        {"isToPledgePaymentAdjustment": true}   
+    ]
+    },      
+    {
+      "fieldName": "UR_Approved_by_Leadership__c",
+      "criteria": [
+        {
+          "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_Approved_by_Leadership__c": "$notEqual(null)" 
+        },
+        {"isEdit": true},
+        {"isToPledgePaymentAdjustment": true}   
+    ]
+    }
+  ],
+  [     
+    {
+      "fieldName": "UR_Life_Income_Beneficiary_Text__c",
+      "criteria": [
+        {
+          "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_Life_Income_Beneficiary_Text__c": "$notEqual(null)" 
+        },
+        {"isEdit": true},
+        {"isToPledgePaymentAdjustment": true}   
+    ]
+    },     
+    {
+      "fieldName": "UR_Life_Income_Beneficiary__c",
+      "criteria": [
+        {
+          "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_Life_Income_Beneficiary__c": "$notEqual(null)" 
+        },
+        {"isEdit": true},
+        {"isToPledgePaymentAdjustment": true}   
+    ]
+    },     
+    {
+      "fieldName": "UR_Life_Income_Beneficiary_2_Text__c",
+      "criteria": [
+        {
+          "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_Life_Income_Beneficiary_2_Text__c": "$notEqual(null)" 
+        },
+        {"isEdit": true},
+        {"isToPledgePaymentAdjustment": true}   
+    ]
+    },     
+    {
+      "fieldName": "UR_Life_Income_Beneficiary_2__c",
+      "criteria": [
+        {
+          "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_Life_Income_Beneficiary_2__c": "$notEqual(null)" 
+        },
+        {"isEdit": true},
+        {"isToPledgePaymentAdjustment": true}   
+    ]
+    },     
+    {
+      "fieldName": "UR_Life_Income_Beneficiary_Comments__c",
+      "criteria": [
+        {
+          "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_Life_Income_Beneficiary_Comments__c": "$notEqual(null)" 
+        },
+        {"isEdit": true},
+        {"isToPledgePaymentAdjustment": true}   
+    ]
+    },     
+    {
+      "fieldName": "UR_Source__c",
+      "criteria": [
+        {
+          "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_Source__c": "$notEqual(null)" 
+        },
+        {"isEdit": true},
+        {"isToPledgePaymentAdjustment": true}   
+    ]
+    }
+  ],
+  [
+    {
+      "fieldName": "UR_NPV__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false,
+      "customFieldParams": {
+        "type": "number",
+        "formatter": "currency",
+        "eventOnBlur": true,
+        "eventOnChange": false,
+        "step": ".01"
+      },
+      "criteria": [
+        {
+          "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_NPV__c": "$notEqual(null)" 
+        }
+      ]
+    }, 
+    {
+      "fieldName": "UR_Gift_In_Kind_Type__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false,
+      "criteria": [
+        {
+          "tenderTypeCategory": "Property",
+          "enableForExternalPaymentGateway": false,
+          "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_Gift_In_Kind_Type__c": "$notEqual(null)" 
+        }
+      ]
+    }, 
+        {
+      "fieldName": "UR_Gift_In_Kind_Description__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false,
+      "criteria": [
+        {
+          "tenderTypeCategory": "Property",
+          "enableForExternalPaymentGateway": false,
+          "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_Gift_In_Kind_Description__c": "$notEqual(null)" 
+        }
+      ]
+    }, 
+    {
+      "fieldName": "UR_Liquidated_to_Cash__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false,
+      "criteria": [
+        {
+          "tenderTypeCategory": "Property",
+          "enableForExternalPaymentGateway": false, 
+          "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_Liquidated_to_Cash__c": true
+        }
+      ]
+    },
+    {
+      "fieldName": "UR_Insurance_Vendor__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false,
+      "criteria": [
+        {
+          "tenderTypeCategory": "Wire",
+          "enableForExternalPaymentGateway": false,
+          "transactionType": "Recurring Gift Payment", 
+          "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_Insurance_Vendor__c": "$notEqual(null)" 
+        }
+      ]
+    }, 
+    {
+      "fieldName": "UR_Policy_Date__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false,
+      "criteria": [
+        {
+          "tenderTypeCategory": "Wire",
+          "enableForExternalPaymentGateway": false,
+          "transactionType": "Recurring Gift Payment", 
+          "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_Policy_Date__c": "$notEqual(null)" 
+        }
+      ]
+    },
+    {
+      "fieldName": "UR_Policy_Type__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false,
+      "criteria": [
+        {
+          "tenderTypeCategory": "Wire",
+          "enableForExternalPaymentGateway": false,
+          "transactionType": "Recurring Gift Payment",  
+          "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.UR_Policy_Type__c": "$notEqual(null)" 
+        }
+      ]
+    }
+  ]
+]

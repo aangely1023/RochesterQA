@@ -1,0 +1,3 @@
+SELECT ucinn_ascendv2__Opportunity__c, ucinn_ascendv2__Opportunity__r.CampaignId, ucinn_ascendv2__Campaign__c
+FROM ucinn_ascendv2__Designation_Detail__c 
+WHERE ucinn_ascendv2__Opportunity__r.Record_Type_Name__c = 'Pledge' AND ucinn_ascendv2__Opportunity__r.Campaign.Id != ucinn_ascendv2__Campaign__r.Id 

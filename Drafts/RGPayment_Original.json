@@ -1,0 +1,231 @@
+[
+  [
+    {
+      "fieldName": "ucinn_ascendv2__Tender_Type_for_Gifts__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": true,
+      "required": true,
+      "changeLayout": true,
+      "customFieldParams": {
+        "type": "picklist"
+      }
+    },
+    {
+      "fieldName": "ucinn_ascendv2__Routing_Number__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false,
+      "criteria": [
+        {
+          "tenderTypeCategory": "Wire",
+          "enableForExternalPaymentGateway": true
+        }
+      ]
+    },
+    {
+      "fieldName": "ucinn_ascendv2__Account_Number__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false,
+      "criteria": [
+        {
+          "tenderTypeCategory": "Wire",
+          "enableForExternalPaymentGateway": true
+        }
+      ]
+    },
+    {
+      "fieldName": "ucinn_ascendv2__Encrypted_Payment_Information__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false,
+      "criteria": [
+        {
+          "tenderTypeCategory": "Credit Card",
+          "enableForExternalPaymentGateway": true
+        }
+      ]
+    },
+    {
+      "fieldName": "ucinn_ascendv2__Cardholder_Encrypted__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false,
+      "required": true,
+      "customFieldParams": {
+        "type": "lookup",
+        "customMetadata": "Gift_Processing_Contact_Lookup",
+        "additionalFieldsToQuery": [
+          "FirstName",
+          "LastName"
+        ],
+        "transactionRecordPath": "constituentCardHolder",
+        "label": "Card Holder"
+      },
+      "criteria": [
+        {
+          "tenderTypeCategory": "Credit Card",
+          "enableForExternalPaymentGateway": true,
+          "transactionRecords.isContactDonor": false
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "fieldName": "ucinn_ascendv2__Payment_Amount__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "toolTip": "This is the total amount of the payment being processed at this time. ",
+      "required": true,
+      "important": true,
+      "customFieldParams": {
+        "type": "number",
+        "formatter": "currency",
+        "eventOnBlur": true,
+        "eventOnChange": false,
+        "step": ".01"
+      }
+    },
+    {
+      "fieldName": "ucinn_ascendv2__Authorize_and_Charge__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false,
+      "criteria": [
+        {
+          "tenderTypeCategory": "Credit Card",
+          "enableForExternalPaymentGateway": true
+        },
+        {
+          "tenderTypeCategory": "Wire",
+          "enableForExternalPaymentGateway": true
+        }
+      ]
+    },
+    {
+      "fieldName": "ucinn_ascendv2__Payer_Address_Encrypted__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false,
+      "customFieldParams": {
+        "type": "lookup",
+        "customMetadata": "GP_Address_Lookup_Setting",
+        "additionalFieldsToQuery": [
+          "ucinn_ascendv2__City__c",
+          "ucinn_ascendv2__Country__c",
+          "ucinn_ascendv2__Postal_Code__c",
+          "ucinn_ascendv2__State__c"
+        ],
+        "transactionRecordPath": "payerAddressRec",
+        "label": "Payer Address",
+        "constituentId": "transactionRecords.constituentCardHolder.Id",
+        "organizationId": "transactionRecords.DonorInformation.Id"
+      },
+      "criteria": [
+        {
+          "tenderTypeCategory": "Credit Card",
+          "enableForExternalPaymentGateway": true
+        },
+        {
+          "tenderTypeCategory": "Wire",
+          "enableForExternalPaymentGateway": true
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "fieldName": "ucinn_ascendv2__Subscription_ID__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false,
+      "criteria": [
+        {
+          "tenderTypeCategory": "Credit Card",
+          "enableForExternalPaymentGateway": true
+        },
+        {
+          "tenderTypeCategory": "Wire",
+          "enableForExternalPaymentGateway": true
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "fieldName": "ucinn_ascendv2__Credit_Date__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "required": true,
+      "important": false
+    }
+  ],
+  [
+    {
+      "fieldName": "ucinn_ascendv2__Is_Anonymous__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false
+    }
+  ],
+  [
+    {
+      "fieldName": "ucinn_ascendv2__Is_Tax_Receipt__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false
+    }
+  ],
+  [
+    {
+      "fieldName": "ucinn_ascendv2__Post_to_G_L_Date__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false
+    }
+  ],
+  [
+    {
+      "fieldName": "ucinn_ascendv2__Send_to_G_L__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false
+    }
+  ],
+  [
+    {
+      "fieldName": "ucinn_ascendv2__Notes__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false
+    }
+  ],
+  [
+    {
+      "fieldName": "ucinn_ascendv2__Adjustment_Reason_v1__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "required": true,
+      "important": false,
+      "changeLayout": true,
+      "customFieldParams": {
+        "type": "multiselectpicklist",
+        "customPicklistExclusions": [
+          "Terminated",
+          "Cancelled",
+          "Written Off",
+          "Expired Credit Card",
+          "Insufficient Funds", 
+          "Invalid Credit Card Number"
+        ]
+      },
+      "criteria": [
+        {
+          "isAdjustment": true,
+          "isView": false
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "fieldName": "ucinn_ascendv2__Adjustment_Reason_Other__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": false,
+      "required": true,
+      "criteria": [
+        {
+          "isAdjustment": true,
+          "isView": false,
+          "transactionRecords.TransactionInformation.ucinn_ascendv2__Payment__c.ucinn_ascendv2__Adjustment_Reason_v1__c": "$includes('Other')"
+        }
+      ]
+    }
+  ]
+]

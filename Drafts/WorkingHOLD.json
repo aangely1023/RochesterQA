@@ -1,0 +1,488 @@
+[
+  [
+    {
+      "fieldName": "ucinn_ascendv2__Contact__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "criteria": [
+        {
+          "transactionRecords.TransactionInformation.Opportunity.ucinn_ascendv2__Contact__c": "$notEqual(null)",
+          "isView": true
+        }
+      ],
+      "customFieldParams": {
+        "type": "lookup",
+        "customMetadata": "Gift_Processing_Contact_Lookup",
+        "label": "Donor",
+        "sobjectName": "Opportunity"
+      }
+    },
+    {
+      "fieldName": "AccountId",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "criteria": [
+        {
+          "transactionRecords.TransactionInformation.Opportunity.AccountId": "$notEqual(null)",
+          "isView": true
+        }
+      ],
+      "customFieldParams": {
+        "type": "lookup",
+        "customMetadata": "Gift_Processing_Account_Lookup",
+        "label": "Donor",
+        "sobjectName": "Opportunity"
+      }
+    }
+  ],
+  [
+    {
+      "fieldName": "Type",
+      "objectApiName": "Opportunity",
+      "important": true,
+      "required": true,
+      "changeLayout": true,
+      "customFieldParams": {
+        "type": "picklist"
+      }
+    },
+    {
+      "fieldName": "ucinn_ascendv2__Encrypted_Payment_Information__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "criteria": [
+        {
+          "tenderTypeCategory": "Credit Card",
+          "enableForExternalPaymentGateway": true
+        }
+      ]
+    },
+    {
+      "fieldName": "ucinn_ascendv2__Routing_Number__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "criteria": [
+        {
+          "tenderTypeCategory": "Wire",
+          "enableForExternalPaymentGateway": true
+        }
+      ]
+    },
+    {
+      "fieldName": "ucinn_ascendv2__Cardholder_Encrypted__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "required": true,
+      "customFieldParams": {
+        "type": "lookup",
+        "customMetadata": "Gift_Processing_Contact_Lookup",
+        "additionalFieldsToQuery": [
+          "FirstName",
+          "LastName"
+        ],
+        "transactionRecordPath": "constituentCardHolder",
+        "label": "Card Holder"
+      },
+      "criteria": [
+        {
+          "tenderTypeCategory": "Credit Card",
+          "enableForExternalPaymentGateway": true,
+          "transactionRecords.isContactDonor": false
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "fieldName": "ucinn_ascendv2__Tender_Type_for_Gifts__c",
+      "objectApiName": "ucinn_ascendv2__Payment__c",
+      "important": true,
+      "required": true,
+      "changeLayout": true,
+      "customFieldParams": {
+        "type": "picklist", 
+        "customPicklistExclusions":[
+          "IRA Rollover", 
+          "Investment Fund"
+        ]
+      }
+    },
+    {
+      "fieldName": "ucinn_ascendv2__Subscription_ID__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "criteria": [
+        {
+          "tenderTypeCategory": "Credit Card",
+          "enableForExternalPaymentGateway": true
+        }
+      ]
+    },
+    {
+      "fieldName": "ucinn_ascendv2__Account_Number__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "criteria": [
+        {
+          "tenderTypeCategory": "Wire",
+          "enableForExternalPaymentGateway": true
+        }
+      ]
+    },
+    {
+      "fieldName": "ucinn_ascendv2__Payer_Address_Encrypted__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "customFieldParams": {
+        "type": "lookup",
+        "customMetadata": "GP_Address_Lookup_Setting",
+        "additionalFieldsToQuery": [
+          "ucinn_ascendv2__City__c",
+          "ucinn_ascendv2__Country__c",
+          "ucinn_ascendv2__Postal_Code__c",
+          "ucinn_ascendv2__State__c"
+        ],
+        "transactionRecordPath": "payerAddressRec",
+        "label": "Payer Address",
+        "constituentId": "transactionRecords.constituentCardHolder.Id",
+        "organizationId": "transactionRecords.DonorInformation.Id"
+      },
+      "criteria": [
+        {
+          "tenderTypeCategory": "Credit Card",
+          "enableForExternalPaymentGateway": true
+        },
+        {
+          "tenderTypeCategory": "Wire",
+          "enableForExternalPaymentGateway": true
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "fieldName": "UR_Source__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "required": true
+    }
+  ],
+  [
+    {
+      "fieldName": "ucinn_ascendv2__Start_Date__c",
+      "objectApiName": "Opportunity",
+      "important": true,
+      "required": true
+    }
+  ],
+  [
+    {
+      "fieldName": "ucinn_ascendv2__End_Date__c",
+      "objectApiName": "Opportunity",
+      "important": true
+    }
+  ],
+  [
+    {
+      "fieldName": "Amount",
+      "objectApiName": "Opportunity",
+      "important": true,
+      "required": true,
+      "customFieldParams": {
+        "type": "number",
+        "formatter": "currency",
+        "eventOnBlur": true,
+        "eventOnChange": false,
+        "step": ".01"
+      }
+    },
+    {
+      "fieldName": "ucinn_ascendv2__SEC_Code__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "criteria": [
+        {
+          "tenderTypeCategory": "Wire",
+          "enableForExternalPaymentGateway": true
+        }
+      ]
+    }
+],
+   [ 
+    {
+      "fieldName": "ucinn_ascendv2__Frequency__c",
+      "objectApiName": "Opportunity",
+      "important": true,
+      "required": true
+    },
+    {
+      "fieldName": "ucinn_ascendv2__Account_Type__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "criteria": [
+        {
+          "tenderTypeCategory": "Wire",
+          "enableForExternalPaymentGateway": true
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "fieldName": "ucinn_ascendv2__Send_to_G_L__c",
+      "objectApiName": "Opportunity",
+      "important": false
+    }
+  ],
+  [
+    {
+      "fieldName": "UR_Annual_Receipt_Only__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "criteria": [
+        {
+          "isDefault": false
+        }
+      ] 
+    }
+  ],
+  [
+    {
+      "fieldName": "UR_Anonymous_Type__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "criteria": [
+        {
+          "isDefault": false
+        }
+      ] 
+    }    
+  ],
+  [
+    {
+      "fieldName": "ucinn_ascendv2__Notes__c",
+      "objectApiName": "Opportunity",
+      "important": false
+    }
+  ],
+  [
+    {
+      "fieldName": "ucinn_ascendv2__Proposal__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "customFieldParams": {
+        "type": "lookup",
+        "customMetadata": "Gift_Processing_Opp_Contact_Lookup",
+        "recordId": "transactionRecords.DonorInformation.Id",
+        "donorRecord": "transactionRecords.DonorInformation",
+        "label": "Proposal",
+        "sobjectName": "Opportunity"
+      },
+      "criteria": [
+        {
+          "transactionRecords.isContactDonor": true
+        }
+      ]
+    },
+    {
+      "fieldName": "ucinn_ascendv2__Proposal__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "customFieldParams": {
+        "type": "lookup",
+        "customMetadata": "Gift_Processing_Opp_Account_Lookup",
+        "recordId": "transactionRecords.DonorInformation.Id",
+        "label": "Proposal",
+        "donorRecord": "transactionRecords.DonorInformation",
+        "sobjectName": "Opportunity"
+      },
+      "criteria": [
+        {
+          "transactionRecords.isContactDonor": false
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "fieldName": "ucinn_ascendv2__Authorize_and_Charge__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "criteria": [
+        {
+          "tenderTypeCategory": "Credit Card",
+          "enableForExternalPaymentGateway": true
+        },
+        {
+          "tenderTypeCategory": "Wire",
+          "enableForExternalPaymentGateway": true
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "fieldName": "ucinn_ascendv2__Adjustment_Reason_v1__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "required": true,
+      "changeLayout": true,
+      "customFieldParams": {
+        "type": "multiselectpicklist",
+        "customPicklistExclusions": [
+          "Void",
+          "WrittenOff"
+        ]
+      },
+      "criteria": [
+        {
+          "transactionRecords.TransactionInformation.Opportunity.ucinn_ascendv2__Amount_Paid_to_Date_Roll_Up__c": "$Equal(0)",
+          "isAdjustment": true,
+          "isView": false
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "fieldName": "ucinn_ascendv2__Adjustment_Reason_v1__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "required": true,
+      "changeLayout": true,
+      "customFieldParams": {
+        "type": "multiselectpicklist",
+        "customPicklistExclusions": [
+          "Void",
+          "Cancelled",
+          "WrittenOff"
+        ]
+      },
+      "criteria": [
+        {
+          "transactionRecords.TransactionInformation.Opportunity.ucinn_ascendv2__Amount_Paid_to_Date_Roll_Up__c": "$notEqual(0)",
+          "isAdjustment": true,
+          "isView": false
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "fieldName": "Description",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "criteria": [
+        {
+          "isAdjustment": true,
+          "isView": false
+        }
+      ]
+    }
+  ],
+  [    
+    {
+    "fieldName": "BLANK_1"
+    },
+    {
+      "fieldName": "UR_Giving_Form__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "criteria": [
+        {
+          "isDefault": false
+        }
+      ] 
+    }
+  ],
+  [    
+    {
+    "fieldName": "BLANK_1"
+    },
+    {
+      "fieldName": "UR_Annual_Fund__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "criteria": [
+        {
+          "isDefault": false
+        }
+      ] 
+    }
+  ],
+  [
+    {
+    "fieldName": "BLANK_1"
+    },
+    {
+      "fieldName": "UR_Approved_by_Leadership__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "criteria": [
+        {
+          "isDefault": false
+        }
+      ] 
+    }
+  ],
+  [    
+    {
+    "fieldName": "BLANK_1"
+    },
+    {
+      "fieldName": "UR_Life_Income_Beneficiary_Text__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "criteria": [
+        {
+          "isDefault": false
+        }
+      ] 
+    }
+  ],
+  [    
+    {
+    "fieldName": "BLANK_1"
+    },
+    {
+      "fieldName": "UR_Life_Income_Beneficiary_2_Text__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "criteria": [
+        {
+          "isDefault": false
+        }
+      ] 
+    }
+  ],
+  [    
+    {
+    "fieldName": "BLANK_1"
+    },
+    {
+      "fieldName": "UR_Life_Income_Beneficiary_Comments__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "criteria": [
+        {
+          "isDefault": false
+        }
+      ] 
+    }
+  ],
+  [    
+    {
+    "fieldName": "BLANK_1"
+    },  
+    {
+      "fieldName": "UR_MAG_Membership__c",
+      "objectApiName": "Opportunity",
+      "important": false,
+      "criteria": [
+        {
+          "isDefault": false
+        }
+      ] 
+    }
+  ]  
+]
